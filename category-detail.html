@@ -10,7 +10,6 @@
 <style>
   html{overflow-x:hidden; max-width:100%; overscroll-behavior-x:none; touch-action:pan-y pinch-zoom;}
   body{overflow-x:clip; max-width:100%; position:relative; word-break:keep-all; overflow-wrap:break-word;}
-  /* grid/flex子要素がテキストの最小幅で親幅を超えてはみ出すのを防ぐ */
   *{min-width:0;}
   :root{
     --paper:#ffffff;
@@ -61,6 +60,15 @@
   .cat-photo img{width:100%; height:100%; object-fit:cover;}
 
 
+  .disc-heading{margin-top:56px;}
+  .disc{ background:#fff; border:1px solid var(--line); border-radius:6px; padding:28px 24px 26px;}
+  .disc-photo{max-width:600px; margin-bottom:28px;}
+  .disc-photo img{width:100%; aspect-ratio:3/2; object-fit:cover; object-position:50% 48%; display:block;}
+  .disc-row{display:flex; border:1px solid var(--line);}
+  .disc-label{flex:0 0 38%; max-width:270px; background:#fafafa; padding:26px 28px; font-weight:700; letter-spacing:.08em; border-right:1px solid var(--line);}
+  .disc-value{padding:26px 28px; letter-spacing:.08em; font-size:17px;}
+  @media (max-width:600px){.disc-label{flex:0 0 auto; max-width:none; white-space:nowrap; font-size:12.5px; padding:24px 14px; letter-spacing:.04em;} .disc-value{padding:24px 16px; font-size:15px;}}
+  .disc-text{margin-top:20px; font-size:14px; color:#3f3c34; line-height:1.9; letter-spacing:.06em;}
   .option-heading{margin-top:56px;}
   .options{list-style:none; border-top:1px solid var(--line);}
   .option{display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding:18px 4px; border-bottom:1px solid var(--line);}
@@ -75,7 +83,7 @@
   .cat-notes p{font-size:13px; color:var(--stone); margin-bottom:8px;}
   .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
   .plans.two-col{grid-template-columns:repeat(2,1fr);}
-  .plan{background:#fff; border:1px solid var(--line); border-radius:6px; display:flex; flex-direction:column; color:inherit; text-decoration:none; transition:opacity .2s ease; min-width:0;}
+  .plan{background:#fff; border:1px solid var(--line); border-radius:6px; display:flex; flex-direction:column; color:inherit; text-decoration:none; transition:opacity .2s ease;}
   .plan:hover{opacity:.82;}
   a.plan, a.plan *{text-decoration:none;}
   .more-view{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; letter-spacing:.14em; color:var(--ink); padding-bottom:5px; border-bottom:1px solid var(--ink);}
@@ -95,21 +103,11 @@
   .plan-title .badge{font-size:12px; font-weight:700; color:var(--teal); text-decoration:underline; white-space:nowrap;}
   .plan-title-text{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
   .plan-price{font-family:'Jost',sans-serif; font-size:28px; font-weight:700; color:var(--teal-deep); margin-bottom:16px;}
-  .plan-desc{font-size:13px; color:var(--stone); line-height:1.8; margin-bottom:18px; white-space:pre-line;}
+  .plan-desc{font-size:13px; color:var(--stone); line-height:1.8; margin-bottom:18px;}
   .plan-meta{border-top:1px solid var(--line); padding-top:14px; display:flex; flex-direction:column; gap:6px;}
   .plan-meta div{display:flex; align-items:baseline; gap:8px; font-size:12.5px;}
   .plan-meta .m-label{color:var(--stone); flex-shrink:0; min-width:64px;}
   .plan-meta .m-value{color:#3f3c34; font-weight:600;}
-
-  .disc-heading{margin-top:56px;}
-  .disc{ background:#fff; border:1px solid var(--line); border-radius:6px; padding:28px 24px 26px;}
-  .disc-photo{max-width:600px; margin-bottom:28px;}
-  .disc-photo img{width:100%; aspect-ratio:3/2; object-fit:cover; object-position:50% 48%; display:block;}
-  .disc-row{display:flex; border:1px solid var(--line);}
-  .disc-label{flex:0 0 38%; max-width:270px; background:#fafafa; padding:26px 28px; font-weight:700; letter-spacing:.08em; border-right:1px solid var(--line);}
-  .disc-value{padding:26px 28px; letter-spacing:.08em; font-size:17px;}
-  @media (max-width:600px){.disc-label{flex:0 0 auto; max-width:none; white-space:nowrap; font-size:12.5px; padding:24px 14px; letter-spacing:.04em;} .disc-value{padding:24px 16px; font-size:15px;}}
-  .disc-text{margin-top:20px; font-size:14px; color:#3f3c34; line-height:1.9; letter-spacing:.06em;}
 
   .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:44px;}
   .pill-btn{
@@ -184,7 +182,7 @@ var DEFAULT_CONTENT = {
     nameEn: "Eri",
     role: "フォトグラファー　えり",
     body1: "埼玉在住の出張カメラマン。２児の母",
-    body2: "家族写真やナチュラルニューボンフォトをメインに撮影。\n季節のお花のロケーションフォトが好きです。"
+    body2: "家族写真やナチュラルニューボンフォトをメインに撮影。\n小さなお子さんと関わるのが大好きです。"
   },
   sections: {
     profile: { eyebrow: "PROFILE" },
@@ -215,14 +213,14 @@ var DEFAULT_CONTENT = {
     }
   },
   gallery: [
-    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-06.jpg", thumb: "./images/shichigosan-06-clean.jpg", caption: "思わずこぼれる笑顔" },
-    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-03.jpg", thumb: "./images/shichigosan-03-clean.jpg", caption: "お姉ちゃんと手をつないで" },
-    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-06.jpg", thumb: "./images/newborn-06-clean.jpg", caption: "モーゼスバスケットでおやすみ" },
-    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-03.jpg", thumb: "./images/newborn-03-clean.jpg", caption: "みんなの笑顔があふれるソファで" },
-    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-01.jpg", thumb: "./images/newborn-01-clean.jpg", caption: "ミルクの時間もそのままに" },
-    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-05.jpg", thumb: "./images/newborn-05-clean.jpg", caption: "家族みんなでソファのひととき" },
-    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-22.jpg", thumb: "./images/shichigosan-22-clean.jpg", caption: "紫の傘で満面の笑み" },
-    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-13.jpg", thumb: "./images/shichigosan-13-clean.jpg", caption: "お兄ちゃんたちの袴姿" },
+    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-06.jpg", caption: "思わずこぼれる笑顔" },
+    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-03.jpg", caption: "お姉ちゃんと手をつないで" },
+    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-06.jpg", caption: "モーゼスバスケットでおやすみ" },
+    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-03.jpg", caption: "みんなの笑顔があふれるソファで" },
+    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-01.jpg", caption: "ミルクの時間もそのままに" },
+    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-05.jpg", caption: "家族みんなでソファのひととき" },
+    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-22.jpg", caption: "紫の傘で満面の笑み" },
+    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-13.jpg", caption: "お兄ちゃんたちの袴姿" },
     { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/ouchi-05.jpg", caption: "陽だまりの中で — 冬" },
     { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-12.jpg", caption: "パパの腕の中で" },
     { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-18.jpg", caption: "青い傘で鳥居の前に" },
@@ -351,7 +349,7 @@ var DEFAULT_CONTENT = {
       plans: [
         { name: "Mini Plan", popular: false, price: "¥23,000", desc: "定番ショットのみを短時間で残したい方", duration: "撮影時間 40分前後", delivery: "データ納品 30cut" },
         { name: "Standard Plan", popular: true, price: "¥26,000", desc: "ハレの日の記録をしっかり残したい方", duration: "撮影時間 1時間前後", delivery: "データ納品 70cut" },
-        { name: "Premium Plan", popular: false, price: "¥32,000", desc: "主役のお子様が複数いらっしゃる方、すべてのシーンを残したい方\n※主役のお子様が3名以上いらっしゃる場合は、こちらのPlanでお願いします", duration: "撮影時間 1時間30分前後", delivery: "データ納品 100cut" }
+        { name: "Premium Plan", popular: false, price: "¥32,000", desc: "主役のお子様が複数いらっしゃる方、すべてのシーンを残したい方", duration: "撮影時間 1時間30分前後", delivery: "データ納品 100cut" }
       ]
     },
     {
@@ -409,7 +407,7 @@ var DEFAULT_CONTENT = {
       key: "shooting",
       title: "撮影・お支払いについて",
       items: [
-        { question: "兄弟姉妹がいる場合追加料金はかかりますか？", answer: "ご兄弟・ご姉妹の追加料金はいただいておりません。人数に関わらず同一料金です。" },
+        { question: "兄弟姉妹がいる場合、追加料金はかかりますか？", answer: "ご兄弟・ご姉妹の追加料金はいただいておりません。人数に関わらず同一料金です。" },
         { question: "データはどのように納品されますか？", answer: "レタッチ後、オンライン上のギャラリーよりダウンロードいただく形でお届けします。" },
         { question: "支払い方法を教えてください", answer: "銀行振込、または当日現金にて承っております。詳しくはお問い合わせください。" }
       ]
@@ -600,6 +598,5 @@ function escapeHtml(str) {
 
 render();
 </script>
-
 </body>
 </html>

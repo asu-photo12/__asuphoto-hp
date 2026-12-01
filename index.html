@@ -15,7 +15,6 @@
 <style>
   html{overflow-x:hidden; max-width:100%; overscroll-behavior-x:none; touch-action:pan-y pinch-zoom;}
   body{overflow-x:clip; max-width:100%; position:relative; word-break:keep-all; overflow-wrap:break-word;}
-  /* grid/flex子要素がテキストの最小幅で親幅を超えてはみ出すのを防ぐ */
   *{min-width:0;}
   :root{
     --paper:#ffffff;
@@ -56,6 +55,26 @@
   nav{display:flex; align-items:center; gap:26px; padding:0 20px; margin-left:auto;}
   nav a{font-size:14px; font-weight:600; text-align:center;}
   nav a span{display:block; font-size:10.5px; font-weight:400; color:var(--stone); margin-top:2px; font-family:'Zen Kaku Gothic New',sans-serif;}
+  nav a{white-space:nowrap;}
+  @media (min-width:941px) and (max-width:1220px){
+    nav{gap:15px; padding:0 14px;}
+    nav a{font-size:13px;}
+    nav a span{font-size:9.5px;}
+    .logo{padding:18px 24px;}
+  }
+  .rp-cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px 26px; margin-top:30px;}
+  .rp-card{display:block;}
+  .rp-thumb{aspect-ratio:4/3; overflow:hidden; border-radius:6px; background:var(--mist);}
+  .rp-thumb img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease;}
+  .rp-card:hover .rp-thumb img{transform:scale(1.04);}
+  .rp-meta{display:flex; align-items:center; gap:10px; margin:14px 0 4px;}
+  .rp-date{font-family:'Jost',sans-serif; font-size:12.5px; font-weight:600; color:var(--stone); letter-spacing:.04em;}
+  .rp-tag{font-size:11px; font-weight:500; color:var(--teal); border:1px solid var(--teal); border-radius:100px; padding:1px 10px; line-height:1.7;}
+  .rp-title{font-size:17px; font-weight:700; line-height:1.5;}
+  .rp-card:hover .rp-title{color:var(--teal);}
+  .rp-place{font-size:12.5px; color:var(--stone);}
+  @media (max-width:800px){ .rp-cards{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:560px){ .rp-cards{grid-template-columns:1fr; gap:28px; margin-top:22px;} }
   .menu-btn{display:none; background:none; border:none; font-size:24px; cursor:pointer; padding:0 14px; margin-right:auto;}
   .contact-block{
     background:var(--teal); color:#fff; display:flex; align-items:center; gap:10px;
@@ -65,7 +84,7 @@
   .contact-block .arrow{width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,0.18); display:flex; align-items:center; justify-content:center; font-size:14px;}
 
   .hero-photo{position:relative; height:78vh; min-height:520px; overflow:hidden; background:var(--mist);}
-  .hero-photo img{width:100%; height:100%; object-fit:cover; object-position:center 15%; filter:saturate(0.95) contrast(1.02);}
+  .hero-photo img{width:100%; height:100%; object-fit:cover; filter:saturate(0.95) contrast(1.02);}
   .hero-copy{padding:52px 0 70px; position:relative;}
   .hero-copy .wrap{position:relative;}
   .hero-copy h1{
@@ -133,9 +152,9 @@
   }
   .cat-card{background:var(--mist); border-radius:6px; padding:34px 30px 38px; box-shadow:0 1px 0 rgba(28,28,26,0.04);}
   .cat-card:hover{opacity:0.9;}
-  .cat-card h3{font-family:'Shippori Mincho',serif; font-weight:700; font-size:26px; letter-spacing:0.06em; margin:24px 0 6px;}
-  .cat-card .cat-en{font-family:'Jost',sans-serif; font-weight:400; font-size:13px; letter-spacing:0.12em; color:var(--stone);}
-  .cat-card .cat-photo{width:100%; aspect-ratio:5/3.4; overflow:hidden;}
+  .cat-card h3{font-family:'Shippori Mincho',serif; font-weight:700; font-size:26px; letter-spacing:0.06em; margin-bottom:6px;}
+  .cat-card .cat-en{font-family:'Jost',sans-serif; font-weight:400; font-size:13px; letter-spacing:0.12em; color:var(--stone); margin-bottom:26px;}
+  .cat-card .cat-photo{width:100%; aspect-ratio:5/3.4; overflow:hidden; margin-bottom:26px;}
   .cat-card .cat-photo img{width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.16,1,.3,1);}
   .cat-card:hover .cat-photo img{transform:scale(1.04);}
   .more-view{
@@ -343,6 +362,7 @@
     <a href="#profile">Profile<span>プロフィール</span></a>
     <a href="#plans">Plan/Price<span>撮影プラン/料金</span></a>
     <a href="#works">Gallery<span>ギャラリー</span></a>
+    <a href="#report">Photo Report<span>フォトレポート</span></a>
     <a href="#voices">Voice<span>お客様の声</span></a>
     <a href="#faq">FAQ<span>よくある質問</span></a>
     <a href="#terms">Terms<span>規約</span></a>
@@ -403,6 +423,23 @@
   <button type="button" class="lightbox-close" id="lightboxClose" aria-label="閉じる">×</button>
   <img id="lightboxImg" src="" alt="">
 </div>
+
+<section id="report">
+  <div class="wrap">
+    <div class="eyebrow">PHOTO REPORT</div>
+    <h2 class="section-title">フォトレポート</h2>
+    <p class="section-lead">七五三やお宮参りなど、実際の撮影の様子をご紹介します。</p>
+    <div class="rp-cards">
+      <a class="rp-card" href="./photo-report-washinomiya-753.html">
+        <div class="rp-thumb"><img src="./images/report/washinomiya-753/02.jpg" alt="鷲宮神社の参道で手をつなぐ、着物姿の6歳の姉と3歳の妹" loading="lazy"></div>
+        <div class="rp-meta"><span class="rp-date">2026.09.28</span><span class="rp-tag">七五三</span></div>
+        <h3 class="rp-title">鷲宮神社 七五三</h3>
+        <p class="rp-place">埼玉県久喜市</p>
+      </a>
+    </div>
+    <div class="gallery-more-wrap"><a href="./photo-report.html" class="more-view en">View More &gt;&gt;</a></div>
+  </div>
+</section>
 
 <section id="voices">
   <div class="wrap">
@@ -493,7 +530,7 @@ var DEFAULT_CONTENT = {
     nameEn: "Eri",
     role: "フォトグラファー　えり",
     body1: "埼玉在住の出張カメラマン。２児の母",
-    body2: "家族写真やナチュラルニューボンフォトをメインに撮影。\n季節のお花のロケーションフォトが好きです。"
+    body2: "家族写真やナチュラルニューボンフォトをメインに撮影。\n小さなお子さんと関わるのが大好きです。"
   },
   sections: {
     profile: { eyebrow: "PROFILE" },
@@ -524,14 +561,14 @@ var DEFAULT_CONTENT = {
     }
   },
   gallery: [
-    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-06.jpg", thumb: "./images/shichigosan-06-clean.jpg", caption: "思わずこぼれる笑顔" },
-    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-03.jpg", thumb: "./images/shichigosan-03-clean.jpg", caption: "お姉ちゃんと手をつないで" },
-    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-06.jpg", thumb: "./images/newborn-06-clean.jpg", caption: "モーゼスバスケットでおやすみ" },
-    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-03.jpg", thumb: "./images/newborn-03-clean.jpg", caption: "みんなの笑顔があふれるソファで" },
-    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-01.jpg", thumb: "./images/newborn-01-clean.jpg", caption: "ミルクの時間もそのままに" },
-    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-05.jpg", thumb: "./images/newborn-05-clean.jpg", caption: "家族みんなでソファのひととき" },
-    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-22.jpg", thumb: "./images/shichigosan-22-clean.jpg", caption: "紫の傘で満面の笑み" },
-    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-13.jpg", thumb: "./images/shichigosan-13-clean.jpg", caption: "お兄ちゃんたちの袴姿" },
+    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-06.jpg", caption: "思わずこぼれる笑顔" },
+    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-03.jpg", caption: "お姉ちゃんと手をつないで" },
+    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-06.jpg", caption: "モーゼスバスケットでおやすみ" },
+    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-03.jpg", caption: "みんなの笑顔があふれるソファで" },
+    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-01.jpg", caption: "ミルクの時間もそのままに" },
+    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-05.jpg", caption: "家族みんなでソファのひととき" },
+    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-22.jpg", caption: "紫の傘で満面の笑み" },
+    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-13.jpg", caption: "お兄ちゃんたちの袴姿" },
     { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/ouchi-05.jpg", caption: "陽だまりの中で — 冬" },
     { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-12.jpg", caption: "パパの腕の中で" },
     { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-18.jpg", caption: "青い傘で鳥居の前に" },
@@ -660,7 +697,7 @@ var DEFAULT_CONTENT = {
       plans: [
         { name: "Mini Plan", popular: false, price: "¥23,000", desc: "定番ショットのみを短時間で残したい方", duration: "撮影時間 40分前後", delivery: "データ納品 30cut" },
         { name: "Standard Plan", popular: true, price: "¥26,000", desc: "ハレの日の記録をしっかり残したい方", duration: "撮影時間 1時間前後", delivery: "データ納品 70cut" },
-        { name: "Premium Plan", popular: false, price: "¥32,000", desc: "主役のお子様が複数いらっしゃる方、すべてのシーンを残したい方\n※主役のお子様が3名以上いらっしゃる場合は、こちらのPlanでお願いします", duration: "撮影時間 1時間30分前後", delivery: "データ納品 100cut" }
+        { name: "Premium Plan", popular: false, price: "¥32,000", desc: "主役のお子様が複数いらっしゃる方、すべてのシーンを残したい方", duration: "撮影時間 1時間30分前後", delivery: "データ納品 100cut" }
       ]
     },
     {
@@ -718,7 +755,7 @@ var DEFAULT_CONTENT = {
       key: "shooting",
       title: "撮影・お支払いについて",
       items: [
-        { question: "兄弟姉妹がいる場合追加料金はかかりますか？", answer: "ご兄弟・ご姉妹の追加料金はいただいておりません。人数に関わらず同一料金です。" },
+        { question: "兄弟姉妹がいる場合、追加料金はかかりますか？", answer: "ご兄弟・ご姉妹の追加料金はいただいておりません。人数に関わらず同一料金です。" },
         { question: "データはどのように納品されますか？", answer: "レタッチ後、オンライン上のギャラリーよりダウンロードいただく形でお届けします。" },
         { question: "支払い方法を教えてください", answer: "銀行振込、または当日現金にて承っております。詳しくはお問い合わせください。" }
       ]
@@ -853,9 +890,10 @@ function renderContent(c) {
   function renderPlanCatGrid() {
     planCatGridEl.innerHTML = c.planCategories.map(cat => `
       <a class="cat-card" href="./category-detail.html?cat=${encodeURIComponent(cat.key)}">
-        <div class="cat-photo"><img src="${cat.photo}" alt="${escapeHtml(cat.label)}"></div>
         <h3 class="mincho">${escapeHtml(cat.label)}</h3>
         <div class="cat-en en">${escapeHtml(cat.labelEn || '')}</div>
+        <div class="cat-photo"><img src="${cat.photo}" alt="${escapeHtml(cat.label)}"></div>
+        <div class="more-view en">View More &gt;&gt;</div>
       </a>`).join('');
   }
 
@@ -865,7 +903,7 @@ function renderContent(c) {
   const gridEl = document.getElementById('grid');
   gridEl.innerHTML = c.gallery.slice(0, 8).map((g, gi) => `
     <div class="g-card" data-cat="${g.cat}" data-index="${gi}">
-      <img src="${g.thumb || g.photo}" alt="${escapeHtml(g.caption)}">
+      <img src="${g.photo}" alt="${escapeHtml(g.caption)}">
     </div>`).join('');
 
   // ライトボックス（写真クリックで拡大表示）
@@ -979,5 +1017,5 @@ render();
   n.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
 })();
 </script>
-</body>
-</html>
+
+</body></html>

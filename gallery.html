@@ -10,7 +10,6 @@
 <style>
   html{overflow-x:hidden; max-width:100%; overscroll-behavior-x:none; touch-action:pan-y pinch-zoom;}
   body{overflow-x:clip; max-width:100%; position:relative; word-break:keep-all; overflow-wrap:break-word;}
-  /* grid/flex子要素がテキストの最小幅で親幅を超えてはみ出すのを防ぐ */
   *{min-width:0;}
   :root{
     --paper:#ffffff;
@@ -150,7 +149,7 @@ var DEFAULT_CONTENT = {
     nameEn: "Eri",
     role: "フォトグラファー　えり",
     body1: "埼玉在住の出張カメラマン。２児の母",
-    body2: "家族写真やナチュラルニューボンフォトをメインに撮影。\n季節のお花のロケーションフォトが好きです。"
+    body2: "家族写真やナチュラルニューボンフォトをメインに撮影。\n小さなお子さんと関わるのが大好きです。"
   },
   sections: {
     profile: { eyebrow: "PROFILE" },
@@ -181,14 +180,14 @@ var DEFAULT_CONTENT = {
     }
   },
   gallery: [
-    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-06.jpg", thumb: "./images/shichigosan-06-clean.jpg", caption: "思わずこぼれる笑顔" },
-    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-03.jpg", thumb: "./images/shichigosan-03-clean.jpg", caption: "お姉ちゃんと手をつないで" },
-    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-06.jpg", thumb: "./images/newborn-06-clean.jpg", caption: "モーゼスバスケットでおやすみ" },
-    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-03.jpg", thumb: "./images/newborn-03-clean.jpg", caption: "みんなの笑顔があふれるソファで" },
-    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-01.jpg", thumb: "./images/newborn-01-clean.jpg", caption: "ミルクの時間もそのままに" },
-    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-05.jpg", thumb: "./images/newborn-05-clean.jpg", caption: "家族みんなでソファのひととき" },
-    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-22.jpg", thumb: "./images/shichigosan-22-clean.jpg", caption: "紫の傘で満面の笑み" },
-    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-13.jpg", thumb: "./images/shichigosan-13-clean.jpg", caption: "お兄ちゃんたちの袴姿" },
+    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-06.jpg", caption: "思わずこぼれる笑顔" },
+    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-03.jpg", caption: "お姉ちゃんと手をつないで" },
+    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-06.jpg", caption: "モーゼスバスケットでおやすみ" },
+    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-03.jpg", caption: "みんなの笑顔があふれるソファで" },
+    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-01.jpg", caption: "ミルクの時間もそのままに" },
+    { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/newborn-05.jpg", caption: "家族みんなでソファのひととき" },
+    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-22.jpg", caption: "紫の傘で満面の笑み" },
+    { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-13.jpg", caption: "お兄ちゃんたちの袴姿" },
     { cat: "natural", catLabel: "ナチュラルニューボーン", photo: "./images/ouchi-05.jpg", caption: "陽だまりの中で — 冬" },
     { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-12.jpg", caption: "パパの腕の中で" },
     { cat: "shichigosan", catLabel: "七五三", photo: "./images/shichigosan-18.jpg", caption: "青い傘で鳥居の前に" },
@@ -317,7 +316,7 @@ var DEFAULT_CONTENT = {
       plans: [
         { name: "Mini Plan", popular: false, price: "¥23,000", desc: "定番ショットのみを短時間で残したい方", duration: "撮影時間 40分前後", delivery: "データ納品 30cut" },
         { name: "Standard Plan", popular: true, price: "¥26,000", desc: "ハレの日の記録をしっかり残したい方", duration: "撮影時間 1時間前後", delivery: "データ納品 70cut" },
-        { name: "Premium Plan", popular: false, price: "¥32,000", desc: "主役のお子様が複数いらっしゃる方、すべてのシーンを残したい方\n※主役のお子様が3名以上いらっしゃる場合は、こちらのPlanでお願いします", duration: "撮影時間 1時間30分前後", delivery: "データ納品 100cut" }
+        { name: "Premium Plan", popular: false, price: "¥32,000", desc: "主役のお子様が複数いらっしゃる方、すべてのシーンを残したい方", duration: "撮影時間 1時間30分前後", delivery: "データ納品 100cut" }
       ]
     },
     {
@@ -375,7 +374,7 @@ var DEFAULT_CONTENT = {
       key: "shooting",
       title: "撮影・お支払いについて",
       items: [
-        { question: "兄弟姉妹がいる場合追加料金はかかりますか？", answer: "ご兄弟・ご姉妹の追加料金はいただいておりません。人数に関わらず同一料金です。" },
+        { question: "兄弟姉妹がいる場合、追加料金はかかりますか？", answer: "ご兄弟・ご姉妹の追加料金はいただいておりません。人数に関わらず同一料金です。" },
         { question: "データはどのように納品されますか？", answer: "レタッチ後、オンライン上のギャラリーよりダウンロードいただく形でお届けします。" },
         { question: "支払い方法を教えてください", answer: "銀行振込、または当日現金にて承っております。詳しくはお問い合わせください。" }
       ]
