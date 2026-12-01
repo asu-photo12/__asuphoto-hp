@@ -152,7 +152,7 @@
   }
   .cat-card{background:var(--mist); border-radius:6px; padding:34px 30px 38px; box-shadow:0 1px 0 rgba(28,28,26,0.04);}
   .cat-card:hover{opacity:0.9;}
-  .cat-card h3{font-family:'Shippori Mincho',serif; font-weight:700; font-size:26px; letter-spacing:0.06em; margin-bottom:6px;}
+  .cat-card h3{font-family:'Shippori Mincho',serif; font-weight:700; font-size:clamp(19px,calc(5.1vw - 10px),26px); letter-spacing:0.06em; margin-bottom:6px; overflow-wrap:break-word; word-break:keep-all;}
   .cat-card .cat-en{font-family:'Jost',sans-serif; font-weight:400; font-size:13px; letter-spacing:0.12em; color:var(--stone); margin-bottom:26px;}
   .cat-card .cat-photo{width:100%; aspect-ratio:5/3.4; overflow:hidden; margin-bottom:26px;}
   .cat-card .cat-photo img{width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.16,1,.3,1);}
