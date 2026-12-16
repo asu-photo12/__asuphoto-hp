@@ -559,8 +559,7 @@ async function render() {
       document.getElementById('catIndex').innerHTML = CATS.map(x => {
         const photos = x.data ? c.gallery.filter(g => g.cat === x.data) : [];
         const cover = x.cover || (photos[0] && photos[0].photo);
-        const n = x.albums != null ? x.albums + 'アルバム' : (photos.length ? photos.length + '枚' : '準備中');
-        return `<a class="cat-card" href="./gallery.html?cat=${x.key}"><div class="cat-thumb">${cover ? `<img src="${cover}" alt="${escapeHtml(x.label)}の写真" loading="lazy">` : 'ただいま準備中です'}</div><h2 class="cat-name">${escapeHtml(x.label)}<small>${n}</small></h2></a>`;
+        return `<a class="cat-card" href="./gallery.html?cat=${x.key}"><div class="cat-thumb">${cover ? `<img src="${cover}" alt="${escapeHtml(x.label)}の写真" loading="lazy">` : 'ただいま準備中です'}</div><h2 class="cat-name">${escapeHtml(x.label)}</h2></a>`;
       }).join('');
     } else {
       document.getElementById('catIndex').hidden = true;
