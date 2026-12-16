@@ -114,7 +114,9 @@
   .cat-card:hover .cat-name{color:var(--teal);}
   .cat-back{display:inline-block; font-size:13px; font-weight:600; color:var(--stone); margin-bottom:14px;}
   .cat-back:hover{color:var(--ink);}
-  .cat-title{font-family:'Zen Maru Gothic','Zen Kaku Gothic New',sans-serif; font-size:24px; font-weight:700; margin:0 0 8px;}
+  .cat-title{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+  a.tab-btn{display:inline-block;}
+  .gallery-tabs{margin-bottom:30px;}
   .album-sub{font-size:13px; color:var(--stone); margin:0 0 22px;}
   #gridBox{margin-top:16px;}
   @media (max-width:700px){ .cat-index{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 14px;} .cat-name{font-size:15px; flex-direction:column; gap:0;} .album-cards{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 14px;} }
@@ -138,9 +140,8 @@
     <a href="./index.html#works" class="back-link">← ホームへ戻る</a>
     <div class="eyebrow" id="galleryEyebrow">GALLERY</div>
     <h1 class="page-title" id="galleryTitle">ギャラリー</h1>
-    <div class="cat-index" id="catIndex" aria-label="ギャラリー一覧"></div>
-    <div class="cat-view" id="catView" hidden>
-      <a href="./gallery.html" class="cat-back" id="catBack">← ギャラリー一覧へ</a>
+    <nav class="gallery-tabs" id="tabs" aria-label="ギャラリーの項目"></nav>
+    <div class="cat-view" id="catView">
       <h2 class="cat-title" id="catTitle"></h2>
       <div id="sakuraView" hidden>
     <div class="album-row">
@@ -553,29 +554,27 @@ async function render() {
       { key: 'shichigosan', label: '七五三', data: 'shichigosan' }
     ];
     const gridEl = document.getElementById('grid');
+    const tabsEl = document.getElementById('tabs');
     const want = new URLSearchParams(location.search).get('cat');
-    const cur = CATS.find(x => x.key === want);
-    if (!cur) {
-      document.getElementById('catIndex').innerHTML = CATS.map(x => {
-        const photos = x.data ? c.gallery.filter(g => g.cat === x.data) : [];
-        const cover = x.cover || (photos[0] && photos[0].photo);
-        return `<a class="cat-card" href="./gallery.html?cat=${x.key}"><div class="cat-thumb">${cover ? `<img src="${cover}" alt="${escapeHtml(x.label)}の写真" loading="lazy">` : 'ただいま準備中です'}</div><h2 class="cat-name">${escapeHtml(x.label)}</h2></a>`;
-      }).join('');
-    } else {
-      document.getElementById('catIndex').hidden = true;
-      document.getElementById('catView').hidden = false;
+    let current = CATS.some(x => x.key === want) ? want : CATS[0].key;
+    function draw() {
+      const cur = CATS.find(x => x.key === current);
+      tabsEl.innerHTML = CATS.map(x => `<a class="tab-btn${x.key === current ? ' active' : ''}" href="./gallery.html?cat=${x.key}" data-key="${x.key}">${escapeHtml(x.label)}</a>`).join('');
       document.getElementById('catTitle').textContent = cur.label;
-      document.title = cur.label + '｜ギャラリー｜Eri Photographer';
-      if (cur.key === 'sakura') {
-        document.getElementById('sakuraView').hidden = false;
-        document.getElementById('gridBox').hidden = true;
-      } else {
-        const photos = c.gallery.map((g, gi) => [g, gi]).filter(([g]) => g.cat === cur.data);
-        if (!photos.length) { document.getElementById('gridBox').hidden = true; document.getElementById('emptyState').hidden = false; }
-        gridEl.innerHTML = photos.map(([g, gi]) => `
+      const sak = cur.key === 'sakura';
+      document.getElementById('sakuraView').hidden = !sak;
+      const photos = sak ? [] : c.gallery.map((g, gi) => [g, gi]).filter(([g]) => g.cat === cur.data);
+      document.getElementById('gridBox').hidden = sak || !photos.length;
+      document.getElementById('emptyState').hidden = sak || photos.length > 0;
+      gridEl.innerHTML = photos.map(([g, gi]) => `
         <div class="g-card" data-index="${gi}"><img src="${g.photo}" alt="${escapeHtml(g.caption)}" loading="lazy"></div>`).join('');
-      }
     }
+    draw();
+    tabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn'); if (!btn) return;
+      e.preventDefault(); current = btn.dataset.key; draw();
+      try { history.replaceState(null, '', btn.getAttribute('href')); } catch (_) {}
+    });
 
     const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
     function closeLb(){ lb.classList.remove('open'); document.body.style.overflow=''; }
