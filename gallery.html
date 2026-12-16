@@ -94,7 +94,8 @@
   .album-thumb img{width:100%; height:100%; object-fit:cover; object-position:50% 75%; display:block; transition:transform .5s ease;}
   .album-card:hover .album-thumb img{transform:scale(1.04);}
   .album-meta2{display:flex; align-items:center; gap:10px; margin:12px 0 2px;}
-  .album-date{font-size:12.5px; font-weight:600; color:var(--stone);}
+  .album-date{font-size:12.5px; font-weight:600; color:var(--stone); white-space:nowrap;}
+  .album-meta2{flex-wrap:wrap; row-gap:6px;} .album-tag{white-space:nowrap;}
   .album-tag{font-size:11px; color:var(--teal); border:1px solid var(--teal); border-radius:100px; padding:1px 10px; line-height:1.7;}
   .album-title{font-family:'Zen Maru Gothic','Zen Kaku Gothic New',sans-serif; font-size:17px; font-weight:700; line-height:1.5;}
   .album-card:hover .album-title{color:var(--teal);}
@@ -178,6 +179,15 @@
         </a>
       </div>
     </div>
+      </div>
+      <div id="naturalView" hidden>
+      <div class="album-cards">
+        <a class="album-card" href="./gallery-natural-20260923.html">
+          <div class="album-thumb"><img src="./images/gallery/natural-20260923/01.jpg" alt="2026年9月23日 ご自宅で撮影したナチュラルニューボーンフォト" loading="lazy"></div>
+          <div class="album-meta2"><span class="album-date en">2026.09.23</span><span class="album-tag">ナチュラルニューボーン</span></div>
+          <h3 class="album-title">ご自宅での出張撮影</h3>
+        </a>
+      </div>
       </div>
       <div class="g-box" id="gridBox"><div class="g-grid" id="grid"></div></div>
       <p class="empty-state" id="emptyState" hidden>写真は準備中です。もうしばらくお待ちください。</p>
@@ -474,7 +484,7 @@ async function render() {
     const CATS = [
       { key: 'sakura', label: 'ロケーションフォト（桜）', cover: './images/gallery/sakura-kitaasaba/01.jpg', albums: document.querySelectorAll('#sakuraView .album-card').length },
       { key: 'ouchi', label: 'おうちフォト', data: 'newborn' },
-      { key: 'natural', label: 'ナチュラルニューボーンフォト', data: 'natural' },
+      { key: 'natural', label: 'ナチュラルニューボーンフォト', view: 'naturalView' },
       { key: 'shichigosan', label: '七五三', data: 'shichigosan' }
     ];
     const gridEl = document.getElementById('grid');
@@ -485,8 +495,9 @@ async function render() {
       const cur = CATS.find(x => x.key === current);
       tabsEl.innerHTML = CATS.map(x => `<a class="tab-btn${x.key === current ? ' active' : ''}" href="./gallery.html?cat=${x.key}" data-key="${x.key}">${escapeHtml(x.label)}</a>`).join('');
       document.getElementById('catTitle').textContent = cur.label;
-      const sak = cur.key === 'sakura';
-      document.getElementById('sakuraView').hidden = !sak;
+      const sak = cur.key === 'sakura' || !!cur.view;
+      document.getElementById('sakuraView').hidden = cur.key !== 'sakura';
+      document.getElementById('naturalView').hidden = cur.view !== 'naturalView';
       const photos = sak ? [] : c.gallery.map((g, gi) => [g, gi]).filter(([g]) => g.cat === cur.data);
       document.getElementById('gridBox').hidden = sak || !photos.length;
       document.getElementById('emptyState').hidden = sak || photos.length > 0;
