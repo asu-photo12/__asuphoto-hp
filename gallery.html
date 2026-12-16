@@ -6,7 +6,7 @@
 <title>ギャラリー｜Eri Photographer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
 <style>
   html{overflow-x:hidden; max-width:100%; overscroll-behavior-x:none; touch-action:pan-y pinch-zoom;}
   body{overflow-x:clip; max-width:100%; position:relative; word-break:keep-all; overflow-wrap:break-word;}
@@ -86,6 +86,23 @@
     .gallery-tabs{gap:7px;}
     .tab-btn{padding:9px 16px; font-size:12.5px;}
   }
+  .album-row{margin:6px 0 46px;}
+  .album-label{font-family:'Jost',sans-serif; font-size:12px; font-weight:600; letter-spacing:.12em; color:var(--stone); margin-bottom:12px;}
+  .album-cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px;}
+  .album-card{display:block;}
+  .album-thumb{aspect-ratio:4/3; overflow:hidden; border-radius:6px; background:var(--mist);}
+  .album-thumb img{width:100%; height:100%; object-fit:cover; object-position:50% 75%; display:block; transition:transform .5s ease;}
+  .album-card:hover .album-thumb img{transform:scale(1.04);}
+  .album-meta2{display:flex; align-items:center; gap:10px; margin:12px 0 2px;}
+  .album-date{font-size:12.5px; font-weight:600; color:var(--stone);}
+  .album-tag{font-size:11px; color:var(--teal); border:1px solid var(--teal); border-radius:100px; padding:1px 10px; line-height:1.7;}
+  .album-title{font-family:'Zen Maru Gothic','Zen Kaku Gothic New',sans-serif; font-size:17px; font-weight:700; line-height:1.5;}
+  .album-card:hover .album-title{color:var(--teal);}
+  .album-place{font-size:12.5px; color:var(--stone);}
+  @media (max-width:800px){ .album-cards{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:560px){ .album-cards{grid-template-columns:1fr;} }
+  .album-cat{font-family:'Zen Maru Gothic',sans-serif; font-size:20px; font-weight:700; margin:0 0 16px; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;}
+  .album-cat span{font-family:'Zen Kaku Gothic New',sans-serif; font-size:13px; font-weight:400; color:var(--stone);}
 </style>
 </head>
 <body>
@@ -106,6 +123,42 @@
     <a href="./index.html#works" class="back-link">← ホームへ戻る</a>
     <div class="eyebrow" id="galleryEyebrow">GALLERY</div>
     <h1 class="page-title" id="galleryTitle">ギャラリー</h1>
+    <div class="album-row">
+      <p class="album-label en">ALBUM</p>
+      <h2 class="album-cat">桜<span>北浅羽桜堤公園（埼玉県坂戸市）・2026年3月</span></h2>
+      <div class="album-cards">
+        <a class="album-card" href="./gallery-sakura-kitaasaba-20260316.html">
+          <div class="album-thumb"><img src="./images/gallery/sakura-kitaasaba/01.jpg" alt="2026年3月16日 北浅羽桜堤公園の桜の下で撮影した姉妹のロケーションフォト" loading="lazy"></div>
+          <div class="album-meta2"><span class="album-date en">2026.03.16</span><span class="album-tag">家族写真</span></div>
+          <h3 class="album-title">北浅羽桜堤公園</h3>
+          <p class="album-place">埼玉県坂戸市</p>
+        </a>
+        <a class="album-card" href="./gallery-sakura-kitaasaba-20260317-1.html">
+          <div class="album-thumb"><img src="./images/gallery/sakura-kitaasaba/08.jpg" alt="2026年3月17日 北浅羽桜堤公園の桜の下で撮影したランドセルの入学記念フォト" loading="lazy"></div>
+          <div class="album-meta2"><span class="album-date en">2026.03.17</span><span class="album-tag">入学記念</span></div>
+          <h3 class="album-title">北浅羽桜堤公園</h3>
+          <p class="album-place">埼玉県坂戸市</p>
+        </a>
+        <a class="album-card" href="./gallery-sakura-kitaasaba-20260317-2.html">
+          <div class="album-thumb"><img src="./images/gallery/sakura-kitaasaba/36.jpg" alt="2026年3月17日 北浅羽桜堤公園の桜の下で撮影した着物姿の女の子とママのロケーションフォト" loading="lazy"></div>
+          <div class="album-meta2"><span class="album-date en">2026.03.17</span><span class="album-tag">着物フォト</span></div>
+          <h3 class="album-title">北浅羽桜堤公園</h3>
+          <p class="album-place">埼玉県坂戸市</p>
+        </a>
+        <a class="album-card" href="./gallery-sakura-kitaasaba-20260318.html">
+          <div class="album-thumb"><img src="./images/gallery/sakura-kitaasaba/15.jpg" alt="2026年3月18日 北浅羽桜堤公園の桜の下で撮影した被布姿の女の子と家族写真" loading="lazy"></div>
+          <div class="album-meta2"><span class="album-date en">2026.03.18</span><span class="album-tag">家族写真</span></div>
+          <h3 class="album-title">北浅羽桜堤公園</h3>
+          <p class="album-place">埼玉県坂戸市</p>
+        </a>
+        <a class="album-card" href="./gallery-sakura-kitaasaba-20260319.html">
+          <div class="album-thumb"><img src="./images/gallery/sakura-kitaasaba/21.jpg" alt="2026年3月19日 北浅羽桜堤公園の桜の下で撮影したランドセルの入学記念と家族写真" loading="lazy"></div>
+          <div class="album-meta2"><span class="album-date en">2026.03.19</span><span class="album-tag">入学記念</span></div>
+          <h3 class="album-title">北浅羽桜堤公園</h3>
+          <p class="album-place">埼玉県坂戸市</p>
+        </a>
+      </div>
+    </div>
     <div class="gallery-tabs" id="tabs"></div>
     <div class="g-box"><div class="g-grid" id="grid"></div></div>
     <div class="cta-row">
