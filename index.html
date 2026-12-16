@@ -346,6 +346,18 @@
 
     footer{padding:24px 0; font-size:11px;}
   }
+
+  /* お知らせ */
+  #news{padding:70px 0 0;}
+  .news-list{list-style:none; border-top:1px solid var(--line);}
+  .news-list li{border-bottom:1px solid var(--line);}
+  .news-item{display:flex; align-items:center; gap:22px; padding:22px 4px; flex-wrap:wrap;}
+  .news-item:hover .news-title{color:var(--teal);}
+  .news-date{font-family:'Jost',sans-serif; font-size:14px; color:var(--stone); letter-spacing:0.05em;}
+  .news-tag{font-size:12px; font-weight:600; color:#fff; background:var(--teal); border-radius:100px; padding:3px 14px;}
+  .news-title{font-weight:600; font-size:16px; flex:1 1 260px;}
+  .news-arrow{color:var(--teal); font-size:14px; font-weight:600; white-space:nowrap;}
+  @media (max-width:560px){ #news{padding:48px 0 0;} .news-item{gap:8px 12px; padding:18px 2px;} .news-title{font-size:15px; flex-basis:100%;} }
 </style>
 </head>
 <body>
@@ -396,6 +408,21 @@
         <p id="profileBody2"></p>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="eyebrow">NEWS</div>
+    <h2 class="section-title">お知らせ</h2>
+    <ul class="news-list">
+      <li><a class="news-item" href="./sakura2027.html">
+        <span class="news-date">2026.12.16</span>
+        <span class="news-tag">桜撮影</span>
+        <span class="news-title">2027年 さくら撮影のご案内を公開しました</span>
+        <span class="news-arrow">詳しく見る →</span>
+      </a></li>
+    </ul>
   </div>
 </section>
 
