@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /report-admin.html
+
+Sitemap: https://asuphoto.com/sitemap.xml
