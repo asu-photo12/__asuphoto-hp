@@ -120,7 +120,7 @@
   .gallery-tabs{margin-bottom:30px;}
   .album-sub{font-size:13px; color:var(--stone); margin:0 0 22px;}
   #gridBox{margin-top:16px;}
-  @media (max-width:700px){ .cat-index{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 14px;} .cat-name{font-size:15px; flex-direction:column; gap:0;} .album-cards{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 14px;} .album-meta2{flex-direction:column; align-items:flex-start; gap:4px;} .album-title{font-size:15.5px;} }
+  @media (max-width:700px){ .cat-index{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 14px;} .cat-name{font-size:15px; flex-direction:column; gap:0;} .album-cards{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 14px;} .album-meta2{flex-wrap:nowrap; gap:6px;} .album-date{font-size:11.5px;} .album-tag{padding:1px 7px; letter-spacing:-0.01em;} .album-title{font-size:15.5px;} }
   @media (max-width:700px){ p, li, dd, td, .faq-question, .faq-answer{word-break:normal; line-break:strict;} }
 </style>
 </head>
@@ -661,5 +661,21 @@ function escapeHtml(str) {
 render();
 </script>
 
+<script>
+/* 日付とタグを1行に収める：長いタグは入るまで文字を小さくする */
+(function(){
+  function fit(){
+    document.querySelectorAll('.album-meta2').forEach(function(m){
+      var t=m.querySelector('.album-tag'); if(!t||!m.offsetWidth) return;
+      t.style.fontSize='';
+      var fs=parseFloat(getComputedStyle(t).fontSize);
+      while(m.scrollWidth>m.clientWidth+0.5 && fs>7.5){ fs-=0.5; t.style.fontSize=fs+'px'; }
+    });
+  }
+  window.addEventListener('load',fit); window.addEventListener('resize',fit);
+  document.addEventListener('click',function(){ setTimeout(fit,0); });
+  window.fitAlbumTags=fit;
+})();
+</script>
 </body>
 </html>
