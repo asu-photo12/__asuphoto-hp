@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>アルバム管理｜管理サイト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box; margin:0; padding:0;}
+  :root{--paper:#faf9f6; --ink:#1c1c1a; --teal:#2b6660; --teal-deep:#1f4d48; --stone:#8d897d; --line:rgba(28,28,26,0.12); --danger:#b54a3c; --warn:#b7791f;}
+  body{background:var(--paper); color:var(--ink); font-family:'Zen Kaku Gothic New',sans-serif; line-height:1.8; -webkit-font-smoothing:antialiased;}
+  header{background:#1c1c1a; color:#fff; padding:14px 20px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; position:sticky; top:0; z-index:50;}
+  header b{font-size:16px;}
+  header a{color:rgba(255,255,255,.8); font-size:13px; text-decoration:underline;}
+  header .sp{flex:1;}
+  main{max-width:1100px; margin:0 auto; padding:24px 18px 120px;}
+  h2{font-size:18px; margin:6px 0 12px;}
+  .note{font-size:13px; color:var(--stone); margin-bottom:16px;}
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
+  .tabs button{border:1px solid var(--line); background:#fff; border-radius:100px; padding:8px 16px; font-family:inherit; font-size:14px; cursor:pointer;}
+  .tabs button.on{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px;}
+  .card{background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column;}
+  .card img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:#eee;}
+  .card .b{padding:10px 12px; font-size:13px; flex:1;}
+  .card .b b{display:block; font-size:14px;}
+  .card .acts{display:flex; gap:6px; padding:0 10px 12px; flex-wrap:wrap;}
+  .card .acts .btn{white-space:nowrap; padding:6px 10px;}
+  .btn{white-space:nowrap;}
+  .btn{border:0; border-radius:100px; padding:10px 18px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; background:var(--teal); color:#fff;}
+  .btn.ghost{background:#fff; color:var(--ink); border:1px solid var(--line);}
+  .btn.danger{background:#fff; color:var(--danger); border:1px solid var(--danger);}
+  .btn.sm{padding:6px 12px; font-size:12px;}
+  .btn:disabled{opacity:.5; cursor:default;}
+  .form{background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:18px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px;}
+  .form label{font-size:12px; font-weight:700; color:var(--stone); display:block; margin-bottom:4px;}
+  .form input,.form select,.form textarea{width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:8px; font-size:15px; font-family:inherit; background:#fff;}
+  .form .full{grid-column:1/-1;}
+  .form small{font-size:11px; color:var(--stone);}
+  .photos{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px;}
+  .ph{background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; position:relative;}
+  .ph.cover{outline:3px solid var(--teal);}
+  .ph .im{aspect-ratio:1/1; background:#eee; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .ph .im img{max-width:100%; max-height:100%; display:block;}
+  .ph .no{position:absolute; top:6px; left:6px; background:rgba(0,0,0,.65); color:#fff; font-size:12px; border-radius:100px; padding:1px 8px;}
+  .ph .badge{position:absolute; top:6px; right:6px; background:var(--teal); color:#fff; font-size:11px; border-radius:100px; padding:1px 8px;}
+  .ph .new{position:absolute; top:30px; right:6px; background:var(--warn); color:#fff; font-size:11px; border-radius:100px; padding:1px 8px;}
+  .ph .b{padding:8px;}
+  .ph textarea{width:100%; font-size:12px; font-family:inherit; border:1px solid var(--line); border-radius:6px; padding:5px; resize:vertical; min-height:40px;}
+  .ph .row{display:flex; gap:4px; flex-wrap:wrap; margin-top:6px;}
+  .ph .row button{border:1px solid var(--line); background:#fff; border-radius:6px; padding:4px 8px; cursor:pointer; font-size:12px; font-family:inherit;}
+  .ph .row button.del{color:var(--danger);}
+  .ph label.chk{font-size:12px; display:flex; align-items:center; gap:4px; margin-top:6px;}
+  .bar{position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line); padding:12px 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; z-index:60;}
+  .bar[hidden]{display:none;}
+  .bar .msg{font-size:13px; flex:1; min-width:200px;}
+  .msg.err{color:var(--danger);} .msg.ok{color:var(--teal-deep);}
+  .layout{display:flex; flex-direction:column; gap:6px; max-width:360px; margin:8px 0 20px;}
+  .layout .r{display:flex; gap:6px;}
+  .layout .r div{background:#ddd; border-radius:4px; height:26px; flex:1; font-size:11px; display:flex; align-items:center; justify-content:center; color:#555;}
+  .layout .r div.p{height:40px; flex:0 0 calc(50% - 3px);}
+  .layout .r div.one{height:40px; flex:0 0 calc(50% - 3px); margin:0 auto;}
+  .ov{position:fixed; inset:0; background:rgba(20,20,18,.92); z-index:100; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14px; gap:12px;}
+  .ov .cv{position:relative; max-width:100%; max-height:75vh; touch-action:none;}
+  .ov canvas{max-width:100%; max-height:75vh; display:block;}
+  .ov .box{position:absolute; border:2px solid #ffd54a; border-radius:50%; background:rgba(255,213,74,.15); pointer-events:none;}
+  .ov .tx{color:#fff; font-size:13px; text-align:center;}
+  .ov .acts{display:flex; gap:8px; flex-wrap:wrap; justify-content:center;}
+  .login{max-width:420px; margin:60px auto; background:#fff; border:1px solid var(--line); border-radius:14px; padding:28px;}
+  .login input{width:100%; padding:11px; border:1px solid var(--line); border-radius:8px; font-size:15px; margin:10px 0;}
+  @media (max-width:700px){ .form{grid-template-columns:1fr;} .photos{grid-template-columns:repeat(2,minmax(0,1fr));} }
+</style>
+</head>
+<body>
+<header><b>アルバム管理</b><span class="sp"></span><a href="./admin.html">← 管理サイトへ戻る</a><a href="./gallery.html" target="_blank">ギャラリーを見る ↗</a></header>
+<main id="app"><p class="note">読み込み中…</p></main>
+<div class="bar" id="bar" hidden><div class="msg" id="msg"></div><span id="barBtns"></span></div>
+
+<script src="./admin-auth.js"></script>
+<script>
+(function(){
+'use strict';
+var REPO = (function(){ try{ return (localStorage.getItem('asuphoto-gh-repo')||'asu-photo12/__asuphoto-hp').trim(); }catch(e){ return 'asu-photo12/__asuphoto-hp'; } })();
+var SITE = 'https://asuphoto.com/';
+var CATS = {
+  sakura:      {label:'ロケーションフォト（桜）', view:'sakuraView',      word:'ロケーションフォト', back:'← 桜のアルバム一覧へ', meta:'桜', time:true, links:'sakura'},
+  shichigosan: {label:'七五三',               view:'shichigosanView', word:'七五三',             back:'← 七五三へ', meta:'七五三', time:true, links:'shichigosan'},
+  ouchi:       {label:'おうちフォト',           view:'ouchiView',       word:'おうちフォト',        back:'← おうちフォトへ', meta:'おうちフォト', time:false, links:null},
+  natural:     {label:'ナチュラルニューボーンフォト', view:'naturalView',  word:'ナチュラルニューボーンフォト', back:'← ナチュラルニューボーンフォトへ', meta:'ナチュラルニューボーン', time:false, links:null}
+};
+var WD = '日月火水木金土';
+var app = document.getElementById('app');
+var state = { gallery:null, albums:[], cat:'sakura', cur:null };
+
+/* ---------- 共通 ---------- */
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function unesc(s){ var t=document.createElement('textarea'); t.innerHTML=s; return t.value; }
+function token(){ try{ return (localStorage.getItem('asuphoto-gh-token')||'').trim(); }catch(e){ return ''; } }
+function msg(t, cls){ var b=document.getElementById('bar'); b.hidden=false; var m=document.getElementById('msg'); m.className='msg '+(cls||''); m.textContent=t; }
+function pad(n){ return ('0'+n).slice(-2); }
+
+async function gh(path, opts){
+  opts=opts||{};
+  var res = await fetch('https://api.github.com'+path, {
+    method: opts.method||'GET',
+    headers: Object.assign({'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}, opts.headers||{}),
+    body: opts.body?JSON.stringify(opts.body):undefined, cache:'no-store'
+  });
+  if(!res.ok){ var t=''; try{ t=(await res.json()).message||''; }catch(e){} var er=new Error('GitHub '+res.status+' '+t); er.status=res.status; throw er; }
+  if(opts.raw==='text') return res.text();
+  if(opts.raw==='blob') return res.blob();
+  return res.status===204?null:res.json();
+}
+function getText(p){ return gh('/repos/'+REPO+'/contents/'+encodeURI(p)+'?ref=main&t='+Date.now(), {headers:{'Accept':'application/vnd.github.raw'}, raw:'text'}); }
+function getBlob(p){ return gh('/repos/'+REPO+'/contents/'+encodeURI(p)+'?ref=main&t='+Date.now(), {headers:{'Accept':'application/vnd.github.raw'}, raw:'blob'}); }
+function explain(e){
+  if(e&&e.status===401) return 'トークンが正しくないか、期限切れです。管理サイトの「設定」で入れ直してください。';
+  if(e&&e.status===403) return 'トークンの権限が足りません。Contents を「Read and write」にしてください。';
+  return (e&&e.message)||'不明なエラー';
+}
+function b64(blob){ return new Promise(function(ok,ng){ var r=new FileReader(); r.onload=function(){ ok(String(r.result).split(',')[1]); }; r.onerror=ng; r.readAsDataURL(blob); }); }
+
+/* files: [{path, text}|{path, blob}|{path, del:true}] */
+async function commit(files, message){
+  var info = await gh('/repos/'+REPO);
+  var branch = info.default_branch;
+  var ref = await gh('/repos/'+REPO+'/git/ref/heads/'+branch);
+  var base = await gh('/repos/'+REPO+'/git/commits/'+ref.object.sha);
+  var tree=[];
+  for(var i=0;i<files.length;i++){
+    var f=files[i];
+    msg('公開の準備中… ('+(i+1)+'/'+files.length+')');
+    if(f.del){ tree.push({path:f.path, mode:'100644', type:'blob', sha:null}); continue; }
+    var body = f.blob ? {content: await b64(f.blob), encoding:'base64'} : {content:f.text, encoding:'utf-8'};
+    var bl = await gh('/repos/'+REPO+'/git/blobs', {method:'POST', body:body});
+    tree.push({path:f.path, mode:'100644', type:'blob', sha:bl.sha});
+  }
+  var nt = await gh('/repos/'+REPO+'/git/trees', {method:'POST', body:{base_tree:base.tree.sha, tree:tree}});
+  var c = await gh('/repos/'+REPO+'/git/commits', {method:'POST', body:{message:message, tree:nt.sha, parents:[ref.object.sha]}});
+  await gh('/repos/'+REPO+'/git/refs/heads/'+branch, {method:'PATCH', body:{sha:c.sha}});
+}
+
+/* ---------- ログイン ---------- */
+function hex2buf(h){ var a=new Uint8Array(h.length/2); for(var i=0;i<a.length;i++) a[i]=parseInt(h.substr(i*2,2),16); return a; }
+async function derive(pw){
+  var key=await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  var bits=await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:hex2buf(ADMIN_AUTH.salt), iterations:ADMIN_AUTH.iter}, key, 256);
+  return Array.prototype.map.call(new Uint8Array(bits), function(x){ return ('0'+x.toString(16)).slice(-2); }).join('');
+}
+function login(){
+  return new Promise(function(ok){
+    try{ if(sessionStorage.getItem('asuphoto-admin-auth')==='1') return ok(); }catch(e){}
+    if(typeof ADMIN_AUTH==='undefined') return ok();
+    app.innerHTML='<div class="login"><h2>管理サイト ログイン</h2><input type="password" id="pw" placeholder="パスワード"><p class="msg err" id="lm"></p><button class="btn" id="go">ログイン</button></div>';
+    async function go(){
+      try{ if(await derive(document.getElementById('pw').value)===ADMIN_AUTH.hash){ try{ sessionStorage.setItem('asuphoto-admin-auth','1'); }catch(e){} ok(); return; } }catch(e){}
+      document.getElementById('lm').textContent='パスワードが違います';
+    }
+    document.getElementById('go').onclick=go;
+    document.getElementById('pw').onkeydown=function(e){ if(e.key==='Enter') go(); };
+  });
+}
+
+/* ---------- ギャラリー一覧の読み込み ---------- */
+var CARD_RE = /<a class="album-card" href="\.\/([^"]+)">[\s\S]*?<\/a>\n/g;
+function parseCard(html){
+  var g=function(re){ var m=html.match(re); return m?unesc(m[1]):''; };
+  return {
+    slug: g(/href="\.\/([^"]+)"/),
+    cover: g(/album-thumb"><img src="\.\/([^"]+)"/),
+    objPos: g(/album-thumb"><img [^>]*style="object-position:([^"]+)"/),
+    alt: g(/album-thumb"><img [^>]*alt="([^"]*)"/),
+    date: g(/album-date en">([^<]+)</),
+    tag: g(/album-tag">([^<]+)</),
+    title: g(/album-title">([^<]+)</),
+    place: g(/album-place">([^<]+)</),
+    hasPlace: /album-place/.test(html),
+    raw: html
+  };
+}
+function viewRange(gal, cat){
+  var a=gal.indexOf('<div id="'+CATS[cat].view+'"'); if(a<0) return null;
+  var c=gal.indexOf('<div class="album-cards">', a); var s=gal.indexOf('\n',c)+1;
+  var e=gal.indexOf('      </div>', s);
+  return [s,e];
+}
+function readAlbums(){
+  state.albums=[];
+  Object.keys(CATS).forEach(function(cat){
+    var r=viewRange(state.gallery, cat); if(!r) return;
+    var sec=state.gallery.slice(r[0], r[1]); var m; CARD_RE.lastIndex=0;
+    while((m=CARD_RE.exec(sec))){ var c=parseCard(m[0]); c.cat=cat; state.albums.push(c); }
+  });
+}
+function cardHtml(c){
+  var style = c.objPos ? ' style="object-position:'+esc(c.objPos)+'"' : '';
+  return '        <a class="album-card" href="./'+c.slug+'">\n'+
+    '          <div class="album-thumb"><img src="./'+esc(c.cover)+'"'+style+' alt="'+esc(c.alt)+'" loading="lazy"></div>\n'+
+    '          <div class="album-meta2"><span class="album-date en">'+esc(c.date)+'</span><span class="album-tag">'+esc(c.tag)+'</span></div>\n'+
+    '          <h3 class="album-title">'+esc(c.title)+'</h3>\n'+
+    (c.hasPlace ? '          <p class="album-place">'+esc(c.place)+'</p>\n' : '')+
+    '        </a>\n';
+}
+function rebuildGallery(){
+  var g=state.gallery;
+  Object.keys(CATS).forEach(function(cat){
+    var r=viewRange(g, cat); if(!r) return;
+    var list=state.albums.filter(function(a){ return a.cat===cat; }).map(cardHtml).join('');
+    g=g.slice(0,r[0])+list+g.slice(r[1]);
+  });
+  return g;
+}
+
+/* ---------- 一覧画面 ---------- */
+async function loadAll(){
+  msg('ギャラリーを読み込み中…');
+  state.gallery = await getText('gallery.html');
+  readAlbums();
+  document.getElementById('bar').hidden=true;
+}
+function renderList(){
+  state.cur=null;
+  var h='<h2>アルバム一覧</h2><p class="note">アルバムを選んで「編集」を押すと、写真の追加・削除・並べ替え・表紙・モザイク・タイトルなどを変えられます。「公開する」を押すと、1〜2分でホームページに反映されます。</p>';
+  h+='<div class="tabs">'+Object.keys(CATS).map(function(k){ return '<button data-cat="'+k+'" class="'+(k===state.cat?'on':'')+'">'+CATS[k].label+'</button>'; }).join('')+'</div>';
+  h+='<p style="margin-bottom:16px"><button class="btn" id="newBtn">＋ 新しいアルバムを作る</button></p>';
+  h+='<div class="cards">'+state.albums.filter(function(a){ return a.cat===state.cat; }).map(function(a){
+    return '<div class="card"><img src="./'+esc(a.cover)+'" style="'+(a.objPos?'object-position:'+esc(a.objPos):'')+'"><div class="b"><b>'+esc(a.date)+'　'+esc(a.title)+'</b>'+esc(a.tag)+(a.place?'｜'+esc(a.place):'')+'</div>'+
+      '<div class="acts"><button class="btn sm" data-edit="'+esc(a.slug)+'">編集</button><a class="btn sm ghost" href="./'+esc(a.slug)+'" target="_blank">見る</a><button class="btn sm danger" data-hide="'+esc(a.slug)+'">非公開</button></div></div>';
+  }).join('')+'</div>';
+  app.innerHTML=h;
+  app.querySelectorAll('[data-cat]').forEach(function(b){ b.onclick=function(){ state.cat=b.dataset.cat; renderList(); }; });
+  app.querySelectorAll('[data-edit]').forEach(function(b){ b.onclick=function(){ openAlbum(b.dataset.edit); }; });
+  app.querySelectorAll('[data-hide]').forEach(function(b){ b.onclick=function(){ hideAlbum(b.dataset.hide); }; });
+  document.getElementById('newBtn').onclick=newAlbum;
+}
+
+/* ---------- アルバムページの読み込み ---------- */
+function parsePage(html){
+  var p={html:html};
+  var h1=html.match(/<h1 class="page-title">([\s\S]*?)<\/h1>/); p.h1=h1?h1[1]:'';
+  p.h1orig = p.h1; p.h1line2 = unesc(p.h1.split('<br>').slice(1).join('').replace(/<wbr>/g,''));
+  var metas=[]; var re=/<p class="album-meta"[^>]*>([^<]*)<\/p>/g, m;
+  while((m=re.exec(html))) metas.push(unesc(m[1]));
+  p.meta1 = metas[0]||'';
+  p.time=''; p.weather='';
+  var w=(metas[1]||'').match(/天気：(\S+)/); if(w) p.weather=w[1];
+  var t=(metas[1]||'').match(/）(午前\d+時頃|午後\d+時頃|12時頃)/); if(t) p.time=t[1];
+  var a=html.indexOf('<section class="sec" aria-label="写真">'); var b=html.indexOf('</section>', a);
+  var sec=html.slice(a,b);
+  p.photos=[];
+  var rows=sec.split('\n');
+  rows.forEach(function(line){
+    var figs=line.match(/<figure class="ph[^"]*"><img [^>]*><\/figure>/g); if(!figs) return;
+    figs.forEach(function(f){
+      var src=(f.match(/src="\.\/([^"]+)"/)||[])[1];
+      var alt=unesc((f.match(/alt="([^"]*)"/)||[])[1]||'');
+      var w=+((f.match(/width="(\d+)"/)||[])[1]||0), h=+((f.match(/height="(\d+)"/)||[])[1]||0);
+      var parts=alt.split('｜');
+      p.photos.push({src:src, alt:parts[0], altOrig:parts[0], suffix:parts.slice(1).join('｜'), w:w, h:h, single:/class="ph one"/.test(f) || (figs.length===1 && h>w), legacyNoOne:(figs.length===1 && h>w && !/class="ph one"/.test(f))});
+    });
+  });
+  p.dir = p.photos.length ? p.photos[0].src.replace(/\/[^\/]+$/,'') : '';
+  return p;
+}
+async function openAlbum(slug){
+  try{
+    msg('アルバムを読み込み中…');
+    var card=state.albums.filter(function(a){ return a.slug===slug; })[0];
+    var html=await getText(slug);
+    var p=parsePage(html);
+    state.cur={isNew:false, card:Object.assign({},card), page:p, photos:p.photos.map(function(x){ return Object.assign({},x); }), removed:[], dirty:{}};
+    document.getElementById('bar').hidden=true;
+    renderEditor();
+  }catch(e){ msg(explain(e),'err'); }
+}
+
+/* ---------- 新しいアルバム ---------- */
+function newAlbum(){
+  var cat=state.cat;
+  var today=new Date();
+  state.cur={isNew:true, card:{cat:cat, slug:'', cover:'', objPos:'', alt:'', date:'', tag:'', title:'', place:'埼玉県', hasPlace:(cat==='sakura'||cat==='shichigosan')},
+    page:{h1line2:'', meta1:'', time:'', weather:'', photos:[], dir:''}, photos:[], removed:[], dirty:{}, desc:''};
+  if(cat==='ouchi'||cat==='natural'){ state.cur.card.title='埼玉県/ご自宅'; }
+  renderEditor();
+}
+
+/* ---------- 編集画面 ---------- */
+function layoutRows(ph){
+  var rows=[], i=0;
+  while(i<ph.length){
+    var a=ph[i];
+    if(a.w>=a.h){ rows.push([i]); i++; continue; }
+    var b=ph[i+1];
+    if(!a.single && b && b.h>b.w && !b.single){ rows.push([i,i+1]); i+=2; }
+    else { rows.push([i]); i++; }
+  }
+  return rows;
+}
+function renderEditor(){
+  var c=state.cur, card=c.card, cat=card.cat, conf=CATS[cat];
+  var hours=['']; for(var hh=6;hh<=18;hh++) hours.push(hh<12?'午前'+hh+'時頃':(hh===12?'12時頃':'午後'+(hh-12)+'時頃'));
+  var h='<p style="margin-bottom:10px"><a href="#" id="back">← アルバム一覧に戻る</a></p>';
+  h+='<h2>'+(c.isNew?'新しいアルバム（'+conf.label+'）':'アルバムを編集')+'</h2>';
+  h+='<div class="form">';
+  h+='<div><label>撮影日</label><input type="date" id="fDate" value="'+(card.date?card.date.replace(/\./g,'-'):'')+'" '+(c.isNew?'':'disabled')+'>'+(c.isNew?'':'<small>日付はページのアドレスになっているので、ここでは変えられません</small>')+'</div>';
+  h+='<div><label>タグ（例：入学記念、家族写真、七五三）</label><input id="fTag" value="'+esc(card.tag)+'"></div>';
+  h+='<div><label>一覧に出る名前（例：元荒川の桜並木）</label><input id="fTitle" value="'+esc(card.title)+'"></div>';
+  if(card.hasPlace) h+='<div><label>一覧に出る場所（例：埼玉県鴻巣市）</label><input id="fPlace" value="'+esc(card.place)+'"></div>';
+  h+='<div><label>ページの見出しの2行目（日付の下）</label><input id="fH1" value="'+esc(c.page.h1line2)+'"></div>';
+  h+='<div><label>見出しの下の1行（例：桜・入学記念｜埼玉県鴻巣市）</label><input id="fMeta" value="'+esc(c.page.meta1)+'"><small>空のままなら、タグと場所から自動で作ります</small></div>';
+  if(conf.time){
+    h+='<div><label>撮影を始めた時間</label><select id="fTime">'+hours.map(function(x){ return '<option'+(x===c.page.time?' selected':'')+'>'+x+'</option>'; }).join('')+'</select></div>';
+    h+='<div><label>天気</label><select id="fWeather">'+['','晴れ','くもり','雨','雪'].map(function(x){ return '<option'+(x===c.page.weather?' selected':'')+'>'+x+'</option>'; }).join('')+'</select></div>';
+  }
+  h+='<div><label>表紙の見せる位置（上下）</label><select id="fPos">'+(function(){ var o=[['','まん中'],['50% 25%','上の方'],['50% 40%','少し上'],['50% 60%','少し下'],['50% 75%','下の方']]; if(card.objPos && !o.some(function(x){ return x[0]===card.objPos; })) o.unshift([card.objPos,'今の位置のまま']); return o; })().map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===(card.objPos||'')?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></div>';
+  h+='<div><label>写真の説明につける言葉（全写真共通・検索用）</label><input id="fSuffix" value="'+esc((c.photos[0]&&c.photos[0].suffix)||defaultSuffix(cat, card.place))+'"></div>';
+  if(c.isNew) h+='<div class="full"><label>ページの説明文（検索結果に出る文。空なら自動で作ります）</label><textarea id="fDesc" rows="2">'+esc(c.desc||'')+'</textarea></div>';
+  h+='</div>';
+  h+='<h2>写真（'+c.photos.length+'枚）</h2><p class="note">横長は1枚ずつ、縦長は2枚ずつ並びます。緑の枠が表紙です。モザイクは、写真の上を指でなぞってお顔を囲むとかかります。モザイクを外したいときは「差し替え」で元の写真を選び直してください。</p>';
+  h+='<p style="margin-bottom:14px"><label class="btn ghost" style="display:inline-block">＋ 写真を追加<input type="file" id="addFiles" accept="image/*" multiple hidden></label></p>';
+  h+='<div class="photos">'+c.photos.map(function(p,i){
+    var url=p.url||('./'+p.src);
+    return '<div class="ph'+(p.src===card.cover||(p.url&&p.key===card.coverKey)?' cover':'')+'"><div class="im"><img src="'+esc(url)+'"></div><span class="no">'+(i+1)+'</span>'+
+      ((p.src===card.cover||(p.url&&p.key===card.coverKey))?'<span class="badge">表紙</span>':'')+(p.blob?'<span class="new">未公開</span>':'')+
+      '<div class="b"><textarea data-alt="'+i+'" placeholder="写真の説明（例：飛び石をジャンプする女の子）">'+esc(p.alt)+'</textarea>'+
+      '<div class="row"><button data-mv="'+i+'" data-d="-1">←</button><button data-mv="'+i+'" data-d="1">→</button><button data-cover="'+i+'">表紙</button><button data-mz="'+i+'">モザイク</button>'+
+      '<label style="display:inline-block"><button type="button" onclick="this.nextElementSibling.click()">差し替え</button><input type="file" accept="image/*" data-rep="'+i+'" hidden></label><button class="del" data-del="'+i+'">削除</button></div>'+
+      (p.h>p.w?'<label class="chk"><input type="checkbox" data-single="'+i+'"'+(p.single?' checked':'')+'>1枚で表示する</label>':'')+
+      '</div></div>';
+  }).join('')+'</div>';
+  h+='<h2 style="margin-top:22px">並び方のイメージ</h2><div class="layout">'+layoutRows(c.photos).map(function(r){
+    if(r.length===2) return '<div class="r"><div class="p">'+(r[0]+1)+'</div><div class="p">'+(r[1]+1)+'</div></div>';
+    var p=c.photos[r[0]]; return '<div class="r"><div class="'+(p.h>p.w?'one':'')+'">'+(r[0]+1)+'</div></div>';
+  }).join('')+'</div>';
+  app.innerHTML=h;
+  var bar=document.getElementById('bar'); bar.hidden=false;
+  document.getElementById('barBtns').innerHTML='<button class="btn ghost" id="cancelBtn">やめる</button> <button class="btn" id="pubBtn">公開する</button>';
+  document.getElementById('msg').textContent=''; document.getElementById('msg').className='msg';
+  document.getElementById('back').onclick=function(e){ e.preventDefault(); if(confirmLeave()) renderList(); };
+  document.getElementById('cancelBtn').onclick=function(){ if(confirmLeave()){ document.getElementById('bar').hidden=true; renderList(); } };
+  document.getElementById('pubBtn').onclick=publish;
+  ['fTag','fTitle','fPlace','fH1','fMeta','fTime','fWeather','fPos','fSuffix','fDesc','fDate'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    el.addEventListener('change', function(){ readForm(); c.dirty.form=true; });
+  });
+  app.querySelectorAll('[data-alt]').forEach(function(t){ t.oninput=function(){ c.photos[+t.dataset.alt].alt=t.value; c.dirty.form=true; }; });
+  app.querySelectorAll('[data-mv]').forEach(function(b){ b.onclick=function(){ readForm(); var i=+b.dataset.mv, j=i+(+b.dataset.d); if(j<0||j>=c.photos.length) return; var t=c.photos[i]; c.photos[i]=c.photos[j]; c.photos[j]=t; c.dirty.order=true; renderEditor(); }; });
+  app.querySelectorAll('[data-cover]').forEach(function(b){ b.onclick=function(){ readForm(); var p=c.photos[+b.dataset.cover]; if(p.blob){ card.coverKey=p.key; card.cover=''; } else { card.cover=p.src; card.coverKey=''; } c.dirty.cover=true; renderEditor(); }; });
+  app.querySelectorAll('[data-del]').forEach(function(b){ b.onclick=function(){ readForm(); var i=+b.dataset.del; if(!confirm((i+1)+'枚目の写真を削除しますか？')) return; var p=c.photos.splice(i,1)[0]; if(!p.blob) c.removed.push(p.src); if(p.src===card.cover||p.key===card.coverKey){ card.cover=''; card.coverKey=''; } c.dirty.order=true; renderEditor(); }; });
+  app.querySelectorAll('[data-single]').forEach(function(b){ b.onchange=function(){ readForm(); c.photos[+b.dataset.single].single=b.checked; c.dirty.order=true; renderEditor(); }; });
+  app.querySelectorAll('[data-mz]').forEach(function(b){ b.onclick=function(){ readForm(); mosaicTool(+b.dataset.mz); }; });
+  app.querySelectorAll('[data-rep]').forEach(function(inp){ inp.onchange=async function(){ readForm(); var i=+inp.dataset.rep; var f=inp.files[0]; if(!f) return; msg('写真を準備中…'); var r=await processPhoto(f); var p=c.photos[i]; var wasCover=(p.src===card.cover); p.blob=r.blob; p.url=URL.createObjectURL(r.blob); p.w=r.w; p.h=r.h; p.replace=true; if(!p.key) p.key='k'+Date.now()+i; if(wasCover){ card.coverKey=p.key; } msg('差し替えました（まだ公開していません）'); renderEditor(); }; });
+  document.getElementById('addFiles').onchange=async function(){
+    readForm();
+    var fs=Array.prototype.slice.call(this.files);
+    for(var k=0;k<fs.length;k++){
+      msg('写真を準備中… ('+(k+1)+'/'+fs.length+')');
+      var r=await processPhoto(fs[k]);
+      c.photos.push({src:'', alt:'', suffix:'', w:r.w, h:r.h, blob:r.blob, url:URL.createObjectURL(r.blob), key:'k'+Date.now()+'_'+k, single:false});
+    }
+    if(!card.cover && !card.coverKey && c.photos.length) card.coverKey=c.photos[0].key||'';
+    c.dirty.order=true; msg(fs.length+'枚追加しました（まだ公開していません）'); renderEditor();
+  };
+}
+function confirmLeave(){ var d=state.cur&&state.cur.dirty; if(d && Object.keys(d).length) return confirm('まだ公開していない変更があります。破棄して戻りますか？'); return true; }
+function defaultSuffix(cat, place){
+  var city=(place||'').replace(/^埼玉県/,'').replace(/\(.*\)|（.*）/,'');
+  if(cat==='sakura') return (city||'埼玉')+'の桜ロケーションフォト';
+  if(cat==='shichigosan') return (city||'埼玉')+'の七五三写真';
+  if(cat==='ouchi') return '埼玉のおうちフォト';
+  return '埼玉のナチュラルニューボーンフォト';
+}
+function readForm(){
+  var c=state.cur; if(!c) return; var card=c.card;
+  var v=function(id){ var el=document.getElementById(id); return el?el.value.trim():null; };
+  if(v('fTag')!==null) card.tag=v('fTag');
+  if(v('fTitle')!==null) card.title=v('fTitle');
+  if(v('fPlace')!==null) card.place=v('fPlace');
+  if(v('fH1')!==null) c.page.h1line2=v('fH1');
+  if(v('fMeta')!==null) c.page.meta1=v('fMeta');
+  if(v('fTime')!==null) c.page.time=v('fTime');
+  if(v('fWeather')!==null) c.page.weather=v('fWeather');
+  if(v('fPos')!==null) card.objPos=v('fPos');
+  if(v('fDesc')!==null) c.desc=v('fDesc');
+  if(c.isNew && v('fDate')) card.date=v('fDate').replace(/-/g,'.');
+  var s=v('fSuffix'); if(s!==null) c.photos.forEach(function(p){ p.suffix=s; });
+}
+
+/* ---------- 写真の処理（縮小＋透かし） ---------- */
+async function processPhoto(file){
+  var bmp=await createImageBitmap(file, {imageOrientation:'from-image'});
+  var s=Math.min(1, 1600/Math.max(bmp.width,bmp.height));
+  var W=Math.round(bmp.width*s), H=Math.round(bmp.height*s);
+  var cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  var ctx=cv.getContext('2d'); ctx.imageSmoothingQuality='high'; ctx.drawImage(bmp,0,0,W,H);
+  try{ await document.fonts.load('400 40px "DM Sans"'); }catch(e){}
+  var fs=Math.round(Math.min(W,H)*0.032), sp=fs*0.32, txt='Asuphoto'.split('');
+  ctx.font='400 '+fs+'px "DM Sans", sans-serif'; ctx.textBaseline='middle';
+  var ws=txt.map(function(ch){ return ctx.measureText(ch).width; });
+  var tw=ws.reduce(function(a,b){ return a+b; },0)+sp*(txt.length-1);
+  var draw=function(color, dy){ var x=(W-tw)/2; txt.forEach(function(ch,i){ ctx.fillText(ch, x, H*0.93+dy); x+=ws[i]+sp; }); };
+  ctx.save(); ctx.fillStyle='rgba(0,0,0,0.31)'; ctx.shadowColor='rgba(0,0,0,0.31)'; ctx.shadowBlur=3; draw(null,1); ctx.restore();
+  ctx.fillStyle='rgba(255,255,255,0.8)'; draw(null,0);
+  var blob=await new Promise(function(ok){ cv.toBlob(ok,'image/jpeg',0.82); });
+  return {blob:blob, w:W, h:H};
+}
+
+/* ---------- モザイク ---------- */
+async function mosaicTool(i){
+  var c=state.cur, p=c.photos[i];
+  msg('写真を読み込み中…');
+  var blob = p.blob || await getBlob(p.src);
+  var bmp = await createImageBitmap(blob);
+  document.getElementById('msg').textContent='';
+  var cv=document.createElement('canvas'); cv.width=bmp.width; cv.height=bmp.height; cv.getContext('2d').drawImage(bmp,0,0);
+  var ov=document.createElement('div'); ov.className='ov';
+  ov.innerHTML='<div class="tx">お顔を指（マウス）でなぞって囲んでください。いくつでも囲めます。</div><div class="cv"></div><div class="acts"><button class="btn ghost" id="mzUndo">1つ戻す</button><button class="btn ghost" id="mzCancel">やめる</button><button class="btn" id="mzOk">モザイクをかける</button></div>';
+  document.body.appendChild(ov);
+  var wrap=ov.querySelector('.cv'); wrap.appendChild(cv);
+  var boxes=[], cur=null, start=null;
+  function rel(e){ var r=cv.getBoundingClientRect(); return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)), Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]; }
+  function drawBoxes(){ wrap.querySelectorAll('.box').forEach(function(b){ b.remove(); }); boxes.concat(cur?[cur]:[]).forEach(function(b){ var d=document.createElement('div'); d.className='box'; d.style.left=(b[0]*100)+'%'; d.style.top=(b[1]*100)+'%'; d.style.width=((b[2]-b[0])*100)+'%'; d.style.height=((b[3]-b[1])*100)+'%'; wrap.appendChild(d); }); }
+  cv.addEventListener('pointerdown', function(e){ e.preventDefault(); cv.setPointerCapture(e.pointerId); start=rel(e); cur=[start[0],start[1],start[0],start[1]]; });
+  cv.addEventListener('pointermove', function(e){ if(!start) return; var q=rel(e); cur=[Math.min(start[0],q[0]),Math.min(start[1],q[1]),Math.max(start[0],q[0]),Math.max(start[1],q[1])]; drawBoxes(); });
+  cv.addEventListener('pointerup', function(){ if(cur && (cur[2]-cur[0])>0.005 && (cur[3]-cur[1])>0.005) boxes.push(cur); cur=null; start=null; drawBoxes(); });
+  ov.querySelector('#mzUndo').onclick=function(){ boxes.pop(); drawBoxes(); };
+  ov.querySelector('#mzCancel').onclick=function(){ ov.remove(); };
+  ov.querySelector('#mzOk').onclick=async function(){
+    if(!boxes.length){ ov.remove(); return; }
+    var ctx=cv.getContext('2d');
+    boxes.forEach(function(b){ applyMosaic(cv, ctx, b); });
+    var nb=await new Promise(function(ok){ cv.toBlob(ok,'image/jpeg',0.82); });
+    var wasCover=(p.src===c.card.cover);
+    p.blob=nb; p.url=URL.createObjectURL(nb); p.replace=true; if(!p.key) p.key='k'+Date.now()+i; if(wasCover) c.card.coverKey=p.key;
+    c.dirty.mosaic=true; ov.remove(); msg('モザイクをかけました（まだ公開していません）'); renderEditor();
+  };
+}
+function applyMosaic(cv, ctx, b){
+  var W=cv.width, H=cv.height;
+  var x1=b[0]*W, y1=b[1]*H, x2=b[2]*W, y2=b[3]*H, w=x2-x1, h=y2-y1;
+  var fe=Math.max(4, w/10), padd=fe*2;
+  var X1=Math.max(0,x1-padd), Y1=Math.max(0,y1-padd), X2=Math.min(W,x2+padd), Y2=Math.min(H,y2+padd);
+  var bs=Math.max(6, w/7);
+  var sw=Math.max(1,Math.round((X2-X1)/bs)), sh=Math.max(1,Math.round((Y2-Y1)/bs));
+  var small=document.createElement('canvas'); small.width=sw; small.height=sh;
+  small.getContext('2d').drawImage(cv, X1,Y1,X2-X1,Y2-Y1, 0,0,sw,sh);
+  var big=document.createElement('canvas'); big.width=Math.round(X2-X1); big.height=Math.round(Y2-Y1);
+  var bctx=big.getContext('2d'); bctx.imageSmoothingEnabled=false; bctx.drawImage(small,0,0,big.width,big.height);
+  if('filter' in bctx){ var b2=document.createElement('canvas'); b2.width=big.width; b2.height=big.height; var c2=b2.getContext('2d'); c2.filter='blur('+(bs*0.4)+'px)'; c2.drawImage(big,0,0); big=b2; }
+  ctx.save(); ctx.beginPath(); ctx.ellipse((x1+x2)/2, (y1+y2)/2, w/2+fe/2, h/2+fe/2, 0, 0, Math.PI*2); ctx.clip();
+  ctx.drawImage(big, X1, Y1); ctx.restore();
+}
+
+/* ---------- ページの作り直し ---------- */
+function jdate(d){ var a=d.split('.'); return a[0]+'年'+(+a[1])+'月'+(+a[2])+'日'; }
+function wday(d){ var a=d.split('.'); return WD[new Date(+a[0], +a[1]-1, +a[2]).getDay()]; }
+function metaLines(c){
+  var card=c.card, conf=CATS[card.cat];
+  var m1=c.page.meta1 || (conf.meta+(card.tag && card.cat==='sakura'?'・'+card.tag:'')+'｜'+(card.place||card.title));
+  var out='<p class="album-meta">'+esc(m1)+'</p>';
+  if(conf.time && (c.page.time||c.page.weather)){
+    var a=card.date.split('.');
+    var parts=[];
+    if(c.page.time) parts.push('撮影日時：'+(+a[1])+'月'+(+a[2])+'日（'+wday(card.date)+'）'+c.page.time);
+    if(c.page.weather) parts.push('天気：'+c.page.weather);
+    out+='\n    <p class="album-meta" style="margin-top:0">'+esc(parts.join('｜'))+'</p>';
+  }
+  return out;
+}
+function photoSection(c, paths){
+  var rows=layoutRows(c.photos);
+  var fig=function(i, one){ var p=c.photos[i]; var alt=p.alt+(p.suffix?'｜'+p.suffix:''); return '<figure class="ph'+(one?' one':'')+'"><img src="./'+paths[i]+'" alt="'+esc(alt)+'" loading="lazy" width="'+p.w+'" height="'+p.h+'"></figure>'; };
+  return rows.map(function(r){
+    if(r.length===2) return '      <div class="pair">'+fig(r[0])+fig(r[1])+'</div>';
+    var p=c.photos[r[0]]; return '      '+fig(r[0], p.h>p.w && !(p.legacyNoOne && !c.dirty.order));
+  }).join('\n')+'\n';
+}
+function albLinks(cat, slug){
+  return state.albums.filter(function(a){ return a.cat===cat && a.slug!==slug; }).map(function(a){
+    if(cat==='sakura') return '        <a class="alb-link" href="./'+a.slug+'"><img src="./'+esc(a.cover)+'" alt="'+esc(a.date+' '+a.title)+'で撮影した桜ロケーションフォト" loading="lazy"><span>'+esc(a.title)+'</span><small>'+esc(a.date)+'</small><small>'+esc(a.tag)+'</small></a>\n';
+    return '        <a class="alb-link" href="./'+a.slug+'"><img src="./'+esc(a.cover)+'" alt="'+esc(a.date+' '+a.title)+'で撮影した七五三" loading="lazy"><span>'+esc(a.title)+'</span><small>'+esc(a.date)+'</small></a>\n';
+  }).join('');
+}
+function setAlbLinks(html, cat, slug){
+  var i=html.indexOf('<div class="alb-links">\n'); if(i<0) return html;
+  i+='<div class="alb-links">\n'.length; var j=html.indexOf('      </div>', i);
+  return html.slice(0,i)+albLinks(cat, slug)+html.slice(j);
+}
+function updateLd(html, fn){
+  var m=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); if(!m) return html;
+  var ld; try{ ld=JSON.parse(m[1]); }catch(e){ return html; }
+  fn(ld);
+  return html.replace(m[1], function(){ return pyjson(ld); });
+}
+/* Python の json.dumps と同じ書き方（既存ページと形をそろえる） */
+function pyjson(v){
+  if(v===null) return 'null';
+  if(Array.isArray(v)) return '['+v.map(pyjson).join(', ')+']';
+  if(typeof v==='object') return '{'+Object.keys(v).map(function(k){ return JSON.stringify(k)+': '+pyjson(v[k]); }).join(', ')+'}';
+  return JSON.stringify(v);
+}
+function buildPage(c, html, paths){
+  var card=c.card;
+  // 見出し
+  var h1new=jdate(card.date)+'<br>'+esc(c.page.h1line2);
+  if(c.page.h1orig && unesc(c.page.h1orig.replace(/<wbr>/g,''))===unesc(h1new)) h1new=c.page.h1orig;
+  html=html.replace(/<h1 class="page-title">[\s\S]*?<\/h1>/, function(){ return '<h1 class="page-title">'+h1new+'</h1>'; });
+  // メタ行
+  html=html.replace(/<p class="album-meta">[^<]*<\/p>(\n\s*<p class="album-meta" style="margin-top:0">[^<]*<\/p>)?/, metaLines(c));
+  // 写真
+  var a=html.indexOf('<section class="sec" aria-label="写真">'); a=html.indexOf('\n',a)+1; var b=html.indexOf('    </section>', a);
+  html=html.slice(0,a)+photoSection(c, paths)+html.slice(b);
+  // og:image
+  html=html.replace(/(<meta property="og:image" content=")[^"]*(")/, '$1'+SITE+card.cover+'$2');
+  // 構造化データの写真
+  var iso=card.date.replace(/\./g,'-');
+  html=updateLd(html, function(ld){
+    var g=ld['@graph'] ? ld['@graph'][0] : ld;
+    var rows=layoutRows(c.photos), order=[]; rows.forEach(function(r){ r.forEach(function(i){ order.push(i); }); });
+    var oldList=g.image; var old={}; (g.image||[]).forEach(function(o){ if(o&&o.contentUrl) old[o.contentUrl]=o; });
+    g.image=order.map(function(i){
+      var p=c.photos[i], u=SITE+paths[i], o=old[u];
+      if(o && !p.blob){ var e=Object.assign({},o); if(p.alt!==p.altOrig){ ['description','caption','name'].forEach(function(k){ if(k in e) e[k]=p.alt; }); } return e; }
+      return {'@type':'ImageObject', contentUrl:u, description:p.alt, dateCreated:iso, creditText:'Asuphoto'};
+    });
+    if(!c.dirty.order){ var pos={}; (oldList||[]).forEach(function(o,i){ if(o&&o.contentUrl) pos[o.contentUrl]=i; }); g.image.sort(function(x,y){ var a=(x.contentUrl in pos)?pos[x.contentUrl]:1e6, b=(y.contentUrl in pos)?pos[y.contentUrl]:1e6; return a-b; }); }
+  });
+  if(CATS[card.cat].links) html=setAlbLinks(html, card.cat, card.slug);
+  return html;
+}
+function newPageFrom(c, tmpl){
+  var card=c.card, conf=CATS[card.cat];
+  var tagNo=(card.tag && card.tag!==conf.word && conf.word.indexOf(card.tag)<0) ? card.tag+'の' : '';
+  var t=jdate(card.date)+' '+card.title+'｜'+tagNo+conf.word+'｜埼玉の出張撮影 Eri Photographer';
+  var place=card.place||'埼玉県';
+  var d=c.desc || (jdate(card.date)+'、'+place+'で撮影した'+tagNo+conf.word+'のギャラリーです。');
+  var url=SITE+card.slug;
+  var h=tmpl;
+  h=h.replace(/<title>[^<]*<\/title>/, '<title>'+esc(t)+'</title>');
+  h=h.replace(/(<meta name="description" content=")[^"]*(")/, '$1'+esc(d)+'$2');
+  h=h.replace(/(<meta property="og:title" content=")[^"]*(")/, '$1'+esc(t)+'$2');
+  h=h.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1'+esc(d)+'$2');
+  h=h.replace(/(<link rel="canonical" href=")[^"]*(")/, '$1'+url+'$2');
+  h=h.replace(/(<meta property="og:url" content=")[^"]*(")/, '$1'+url+'$2');
+  h=updateLd(h, function(ld){
+    var g=ld['@graph']?ld['@graph'][0]:ld;
+    g.name=jdate(card.date)+' '+card.title+'｜'+tagNo+conf.word; g.description=d; if(g.url) g.url=url;
+    if(g.contentLocation){ g.contentLocation.name=card.title; if(g.contentLocation.address){ g.contentLocation.address.addressLocality=(card.place||'').replace(/^埼玉県/,'')||g.contentLocation.address.addressLocality; } }
+    var bc=(ld['@graph']||[]).filter(function(x){ return x['@type']==='BreadcrumbList'; })[0];
+    if(bc && bc.itemListElement && bc.itemListElement[2]){ bc.itemListElement[2].name=conf.meta+'｜'+jdate(card.date)+' '+card.title; bc.itemListElement[2].item=url; }
+  });
+  return h;
+}
+
+/* ---------- 公開 ---------- */
+async function publish(){
+  readForm();
+  var c=state.cur, card=c.card, btn=document.getElementById('pubBtn');
+  if(!token()){ msg('トークンが入っていません。管理サイトの「設定」でトークンを入れてください。','err'); return; }
+  if(!c.photos.length){ msg('写真が1枚もありません。','err'); return; }
+  if(c.photos.some(function(p){ return !p.alt.trim(); })){ msg('写真の説明が空のものがあります。全部の写真に説明を入れてください。','err'); return; }
+  if(c.isNew){
+    if(!/^\d{4}\.\d{2}\.\d{2}$/.test(card.date||'')){ msg('撮影日を入れてください。','err'); return; }
+    if(!card.title || !c.page.h1line2){ msg('一覧に出る名前と、見出しの2行目を入れてください。','err'); return; }
+  }
+  if(!confirm('この内容でホームページに公開しますか？')) return;
+  btn.disabled=true;
+  try{
+    msg('最新の状態を読み込み中…');
+    state.gallery=await getText('gallery.html'); readAlbums();
+    var files=[];
+    var isNew=c.isNew;
+    if(isNew){
+      var ymd=card.date.replace(/\./g,'');
+      var base='gallery-'+card.cat+'-'+ymd, slug=base+'.html', n=2;
+      while(state.albums.some(function(a){ return a.slug===slug; })){ slug=base+'-'+n+'.html'; n++; }
+      card.slug=slug;
+      c.page.dir='images/gallery/'+card.cat+'-'+ymd+(n>2?'-'+(n-1):'');
+    }
+    // 写真のファイル名
+    var used={}; c.photos.forEach(function(p){ if(p.src) used[p.src.split('/').pop()]=1; }); c.removed.forEach(function(r){ used[r.split('/').pop()]=1; });
+    var next=1; function freeName(){ while(used[pad(next)+'.jpg']) next++; used[pad(next)+'.jpg']=1; return pad(next)+'.jpg'; }
+    var paths=c.photos.map(function(p){
+      var path=p.src || (c.page.dir+'/'+freeName());
+      if(p.blob) files.push({path:path, blob:p.blob});
+      if(p.key && card.coverKey===p.key) card.cover=path;
+      return path;
+    });
+    if(!card.cover) card.cover=paths[0];
+    c.removed.forEach(function(src){ files.push({path:src, del:true}); });
+    card.alt=jdate(card.date)+' '+(card.place?card.title:card.title)+'で撮影した'+(card.tag||CATS[card.cat].word);
+    // ギャラリー一覧のカード
+    var idx=-1; state.albums.forEach(function(a,i){ if(a.slug===card.slug) idx=i; });
+    var entry={cat:card.cat, slug:card.slug, cover:card.cover, objPos:card.objPos, alt:(idx>=0?state.albums[idx].alt:card.alt), date:card.date, tag:card.tag, title:card.title, place:card.place, hasPlace:card.hasPlace};
+    if(idx>=0) state.albums[idx]=entry; else {
+      var at=-1, last=-1; state.albums.forEach(function(a,i){ if(a.cat!==card.cat) return; last=i; if(at<0 && a.date<card.date) at=i; });
+      if(at<0) at=(last<0?state.albums.length:last+1);
+      state.albums.splice(at,0,entry);
+    }
+    files.push({path:'gallery.html', text:rebuildGallery()});
+    // アルバムのページ
+    msg('ページを作っています…');
+    var html;
+    if(isNew){
+      var tmplAlbum=state.albums.filter(function(a){ return a.cat===card.cat && a.slug!==card.slug; })[0];
+      if(!tmplAlbum) throw new Error('同じカテゴリーにお手本のアルバムがありません');
+      html=newPageFrom(c, await getText(tmplAlbum.slug));
+    } else html=await getText(card.slug);
+    html=buildPage(c, html, paths);
+    files.push({path:card.slug, text:html});
+    // ほかのアルバムの「ほかのアルバム」
+    if(CATS[card.cat].links){
+      var others=state.albums.filter(function(a){ return a.cat===card.cat && a.slug!==card.slug; });
+      for(var k=0;k<others.length;k++){
+        msg('ほかのアルバムのリンクを更新中… ('+(k+1)+'/'+others.length+')');
+        var oh=await getText(others[k].slug);
+        var nh=setAlbLinks(oh, card.cat, others[k].slug);
+        if(nh!==oh) files.push({path:others[k].slug, text:nh});
+      }
+    }
+    // サイトマップ
+    if(isNew){
+      var sm=await getText('sitemap.xml');
+      var today=new Date(); var lm=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+      sm=sm.replace('</urlset>', '  <url><loc>'+SITE+card.slug+'</loc><lastmod>'+lm+'</lastmod></url>\n</urlset>');
+      files.push({path:'sitemap.xml', text:sm});
+    }
+    await commit(files, (isNew?'アルバム追加: ':'アルバム更新: ')+card.slug+'（管理サイトから）');
+    c.dirty={};
+    msg('公開しました。1〜2分でホームページに反映されます。','ok');
+    btn.disabled=false;
+    setTimeout(async function(){ await loadAll(); renderList(); msg('公開しました。1〜2分でホームページに反映されます。','ok'); }, 800);
+  }catch(e){ btn.disabled=false; msg('公開できませんでした：'+explain(e),'err'); }
+}
+
+/* ---------- 非公開（削除） ---------- */
+async function hideAlbum(slug){
+  var a=state.albums.filter(function(x){ return x.slug===slug; })[0]; if(!a) return;
+  if(!confirm(a.date+' '+a.title+'（'+a.tag+'）を非公開にしますか？\n\nホームページからアルバムのページと写真を消して、ギャラリー一覧からも外します。元に戻すには、もう一度アルバムを作り直す必要があります。')) return;
+  if(!token()){ msg('トークンが入っていません。管理サイトの「設定」でトークンを入れてください。','err'); return; }
+  try{
+    msg('最新の状態を読み込み中…');
+    state.gallery=await getText('gallery.html'); readAlbums();
+    var html=await getText(slug); var p=parsePage(html);
+    var files=[{path:slug, del:true}];
+    p.photos.forEach(function(ph){ files.push({path:ph.src, del:true}); });
+    state.albums=state.albums.filter(function(x){ return x.slug!==slug; });
+    files.push({path:'gallery.html', text:rebuildGallery()});
+    if(CATS[a.cat].links){
+      var others=state.albums.filter(function(x){ return x.cat===a.cat; });
+      for(var k=0;k<others.length;k++){
+        msg('ほかのアルバムのリンクを更新中… ('+(k+1)+'/'+others.length+')');
+        var oh=await getText(others[k].slug); var nh=setAlbLinks(oh, a.cat, others[k].slug);
+        if(nh!==oh) files.push({path:others[k].slug, text:nh});
+      }
+    }
+    var sm=await getText('sitemap.xml');
+    var sm2=sm.split('\n').filter(function(l){ return l.indexOf('/'+slug+'<')<0; }).join('\n');
+    if(sm2!==sm) files.push({path:'sitemap.xml', text:sm2});
+    await commit(files, 'アルバム非公開: '+slug+'（管理サイトから）');
+    renderList();
+    msg('非公開にしました。1〜2分でホームページから消えます。','ok');
+  }catch(e){ msg('非公開にできませんでした：'+explain(e),'err'); }
+}
+
+window.addEventListener('beforeunload', function(e){ var d=state.cur&&state.cur.dirty; if(d&&Object.keys(d).length){ e.preventDefault(); e.returnValue=''; } });
+
+(async function(){
+  await login();
+  if(!token()){ app.innerHTML='<div class="login"><h2>トークンが必要です</h2><p class="note">管理サイトの「設定（トークン・パスワード）」で GitHub のトークンを入れてから、もう一度開いてください。</p><a class="btn" href="./admin.html">管理サイトへ</a></div>'; return; }
+  try{ await loadAll(); renderList(); }catch(e){ app.innerHTML='<p class="msg err">読み込めませんでした：'+esc(explain(e))+'</p>'; }
+})();
+})();
+</script>
+</body>
+</html>
