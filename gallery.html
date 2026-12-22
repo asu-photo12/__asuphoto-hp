@@ -220,6 +220,12 @@
           <h3 class="album-title">北浅羽桜堤公園</h3>
           <p class="album-place">埼玉県坂戸市</p>
         </a>
+        <a class="album-card" href="./gallery-sakura-kawazu-20260309.html">
+          <div class="album-thumb"><img src="./images/gallery/sakura-kawazu-0309/09.jpg" alt="2026年3月9日 河津桜で撮影した入学記念の桜ロケーションフォト" loading="lazy"></div>
+          <div class="album-meta2"><span class="album-date en">2026.03.09</span><span class="album-tag">入学記念</span></div>
+          <h3 class="album-title">河津桜</h3>
+          <p class="album-place">埼玉県鴻巣市</p>
+        </a>
       </div>
     </div>
       </div>
@@ -667,6 +673,7 @@ render();
   function fit(){
     document.querySelectorAll('.album-meta2').forEach(function(m){
       var t=m.querySelector('.album-tag'); if(!t||!m.offsetWidth) return;
+      if(t.textContent.indexOf('ナチュラル')>=0){ m.style.flexWrap='wrap'; return; }
       t.style.fontSize='';
       var fs=parseFloat(getComputedStyle(t).fontSize);
       while(m.scrollWidth>m.clientWidth+0.5 && fs>7.5){ fs-=0.5; t.style.fontSize=fs+'px'; }
