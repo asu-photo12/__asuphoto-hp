@@ -198,6 +198,15 @@
       </div>
     </div>
       </div>
+      <div id="ouchiView" hidden>
+      <div class="album-cards">
+        <a class="album-card" href="./gallery-ouchi-20260808.html">
+          <div class="album-thumb"><img src="./images/gallery/ouchi-20260808/01.jpg" alt="2026年8月8日 ご自宅で撮影した1歳バースデーフォト" loading="lazy"></div>
+          <div class="album-meta2"><span class="album-date en">2026.08.08</span><span class="album-tag">1歳バースデー</span></div>
+          <h3 class="album-title">埼玉県/ご自宅</h3>
+        </a>
+      </div>
+      </div>
       <div id="naturalView" hidden>
       <div class="album-cards">
         <a class="album-card" href="./gallery-natural-20260923.html">
@@ -557,7 +566,7 @@ async function render() {
 
     const CATS = [
       { key: 'sakura', label: 'ロケーションフォト（桜）', cover: './images/gallery/sakura-kitaasaba/01.jpg', albums: document.querySelectorAll('#sakuraView .album-card').length },
-      { key: 'ouchi', label: 'おうちフォト', data: 'newborn' },
+      { key: 'ouchi', label: 'おうちフォト', view: 'ouchiView' },
       { key: 'natural', label: 'ナチュラルニューボーンフォト', view: 'naturalView' },
       { key: 'shichigosan', label: '七五三', view: 'shichigosanView' }
     ];
@@ -572,6 +581,7 @@ async function render() {
       const sak = cur.key === 'sakura' || !!cur.view;
       document.getElementById('sakuraView').hidden = cur.key !== 'sakura';
       document.getElementById('naturalView').hidden = cur.view !== 'naturalView';
+      document.getElementById('ouchiView').hidden = cur.view !== 'ouchiView';
       document.getElementById('shichigosanView').hidden = cur.view !== 'shichigosanView';
       const photos = sak ? [] : c.gallery.map((g, gi) => [g, gi]).filter(([g]) => g.cat === cur.data);
       document.getElementById('gridBox').hidden = sak || !photos.length;
