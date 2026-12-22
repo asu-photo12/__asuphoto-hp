@@ -67,11 +67,12 @@
   .disc-row{display:flex; border:1px solid var(--line);}
   .disc-label{flex:0 0 38%; max-width:270px; background:#fafafa; padding:26px 28px; font-weight:700; letter-spacing:.08em; border-right:1px solid var(--line);}
   .disc-value{padding:26px 28px; letter-spacing:.08em; font-size:17px;}
+  @media (max-width:600px){.option{grid-template-columns:minmax(0,1fr) 5.6em; column-gap:12px;} .option-price{font-size:16px;}}
   @media (max-width:600px){.disc-label{flex:0 0 auto; max-width:none; white-space:nowrap; font-size:12.5px; padding:24px 14px; letter-spacing:.04em;} .disc-value{padding:24px 16px; font-size:15px;}}
   .disc-text{margin-top:20px; font-size:14px; color:#3f3c34; line-height:1.9; letter-spacing:.06em;}
   .option-heading{margin-top:56px;}
   .options{list-style:none; border-top:1px solid var(--line);}
-  .option{display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding:18px 4px; border-bottom:1px solid var(--line);}
+  .option{display:grid; grid-template-columns:minmax(0,1fr) 6.5em; align-items:baseline; column-gap:16px; padding:18px 4px; border-bottom:1px solid var(--line);}
   .option-main{min-width:0;}
   .option-name{font-size:14.5px; font-weight:700;}
   .option-desc{font-size:12.5px; color:var(--stone); margin-top:3px; line-height:1.7;}
