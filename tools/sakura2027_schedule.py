@@ -5,7 +5,7 @@
   python3 tools/sakura2027_schedule.py data.json ページ1.html [ページ2.html ...]
 
 data.json の中身:
-  {"sheet":  空き日程表 A2:D62 の値（[日付, 曜日, 午前, 午後] の行のリスト）,
+  {"sheet":  空き日程表 A2:M62 の値（[日付, 曜日, 午前, 午後, 7時, 8時, … 15時] の行のリスト。時間の列はチェックボックス）,
    "events": Googleカレンダー（2027/3/1〜4/30）の予定 [{"summary":..., "start":"ISO日時", "end":"ISO日時"}, ...],
    "updated": "2026年12月23日"}
 
@@ -13,6 +13,7 @@ data.json の中身:
   - 撮影スタート時間は 7時〜15時。午前 = 7〜11時、午後 = 12〜15時。
   - カレンダーの「撮影の予定」とかぶる時間は ×。撮影の予定 = タイトルに「様」か撮影場所の名前があるもの。
   - 空き日程表で × の午前・午後は全部 ×。満枠 は全部埋まり扱いで「満枠」と表示。
+  - 空き日程表の 7時〜15時 の列にチェックがある時間も ×。
   - 午前・午後それぞれ 全部空き=○ / 一部埋まり=▲ / 全部埋まり=×。▲の日はタップで時間ごとの空きが出る。
 ページ内の <!--MONTHS--> 〜 <!--/MONTHS--> の間と「最終更新：」の日付だけを書き換える。
 """
@@ -54,6 +55,11 @@ def compute(sheet, events):
                 booked[key] |= set(hs)
             if v == '満枠':
                 full.add(key + (tag,))
+        # E〜M列（7時〜15時）のチェック = その時間は埋まっている
+        for i, h in enumerate(HOURS):
+            c = row[4 + i] if len(row) > 4 + i else ''
+            if c is True or str(c).strip().upper() in ('TRUE', '✓', '✔', '×'):
+                booked[key].add(h)
     return booked, full
 
 def half(booked, full, key, hs, tag):
