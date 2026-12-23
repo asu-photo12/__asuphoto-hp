@@ -95,7 +95,7 @@ def month(m, booked, full):
             pops.append(f'<div class="pop" popover id="p{m}-{d}"><p class="date">{m}/{d}（{WD[wd]}）の空き状況</p>'
                         f'<div class="half"><p class="hl">午前</p><div class="chips">{chips(b, AM)}</div></div>'
                         f'<div class="half"><p class="hl">午後</p><div class="chips">{chips(b, PM)}</div></div>'
-                        f'<p class="hint">○ 空きあり　× 埋まっています</p><button class="close" popovertarget="p{m}-{d}" popovertargetaction="hide">閉じる</button></div>')
+                        f'<p class="hint">○ 空きあり　× 予約不可</p><button class="close" popovertarget="p{m}-{d}" popovertargetaction="hide">閉じる</button></div>')
         else:
             o.append(f'<div class="day">{inner}</div>')
     o.append('</div>')
